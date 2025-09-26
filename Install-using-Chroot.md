@@ -21,12 +21,9 @@ git clone https://github.com/alpinelinux/alpine-chroot-install.git
 sudo make install
 ```
 
-## On Target
-
-Create BTRFS partition
+Create Btrfs partition
 
 ```sh
-#apk add parted
 alias p="parted -sa optimal ${DISK_DRIVE}"
 p mklabel gpt
 p mkpart p 0G 1G
@@ -43,8 +40,6 @@ mkfs.btrfs -L ALPINE -n 32k ${ROOT_PART}
 Create subvolumes
 
 ```sh
-su
-
 mkdir ${CHROOT_DIR}
 mount ${ROOT_PART} ${CHROOT_DIR}
 btrfs subvolume create ${CHROOT_DIR}/@
