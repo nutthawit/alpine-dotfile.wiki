@@ -54,8 +54,8 @@ mount -o compress=zstd,subvol=@ ${ROOT_PART} ${CHROOT_DIR}
 mkdir -p ${CHROOT_DIR}/home
 mkdir -p ${CHROOT_DIR}/var
 mkdir -p ${CHROOT_DIR}/boot
-mount -o compress=zstd,subvol=@home ${ROOT_PART} ${CHROOT_DIR}/home
-mount -o compress=zstd,subvol=@var ${ROOT_PART} ${CHROOT_DIR}/var
+mount -o compress=zstd,subvol=home ${ROOT_PART} ${CHROOT_DIR}/home
+mount -o compress=zstd,subvol=var ${ROOT_PART} ${CHROOT_DIR}/var
 mkdir -p ${CHROOT_DIR}/boot/EFI/syslinux
 mount ${ESP_PART} ${CHROOT_DIR}/boot/EFI
 ```
