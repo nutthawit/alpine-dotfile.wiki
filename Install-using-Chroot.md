@@ -4,8 +4,8 @@ Define variables for use throughout this document.
 
 ```sh
 DISK_DRIVE=/dev/nvme0n1
-ESP_PART=${DISK_DRIVE}p1
-ROOT_PART=${DISK_DRIVE}p2
+ESP_PART="${DISK_DRIVE}p1"
+ROOT_PART="${DISK_DRIVE}p2"
 CHROOT_DIR=/alpine
 SYSLINUX_PART=${CHROOT_DIR}/EFI/syslinux
 TIMEZONE=Asia/Bangkok
