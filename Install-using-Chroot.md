@@ -36,7 +36,9 @@ mkfs.vfat -F32 ${ESP_PART}
 mkfs.btrfs -L ALPINE -n 32k ${ROOT_PART}
 ```
 
-> NOTE: The Btrfs default nodesize for metadata is 16 KiB, while the default sectorsize for data is equal to page size and autodetected. To use a larger nodesize for metadata (must be a multiple of sectorsize, up to 64 KiB is allowed), specify a value for the nodesize via the -n switch. According to [mkfs.btrfs(8) § OPTIONS,](https://man.archlinux.org/man/mkfs.btrfs.8#OPTIONS) "a smaller node size increases fragmentation but leads to taller b-trees which in turn leads to lower locking contention. Higher node sizes give better packing and less fragmentation at the cost of more expensive memory operations while updating the metadata blocks".
+> NOTE: The Btrfs default nodesize for metadata is 16 KiB, while the default sectorsize for data is equal to page size and autodetected. To use a larger nodesize for metadata (must be a multiple of sectorsize, up to 64 KiB is allowed), specify a value for the nodesize via the -n switch. 
+
+> NOTE: According to [mkfs.btrfs(8) § OPTIONS,](https://man.archlinux.org/man/mkfs.btrfs.8#OPTIONS) "a smaller node size increases fragmentation but leads to taller b-trees which in turn leads to lower locking contention. Higher node sizes give better packing and less fragmentation at the cost of more expensive memory operations while updating the metadata blocks".
 
 Create subvolumes
 
