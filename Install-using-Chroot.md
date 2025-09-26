@@ -16,9 +16,10 @@ TIMEZONE=Asia/Bangkok
 Install `alpine-chroot-install`
 
 ```sh
+dnf install -y make
 mkdir ~/alpine-build && cd ~/alpine-build
 git clone https://github.com/alpinelinux/alpine-chroot-install.git
-sudo make install
+make install
 ```
 
 Create Btrfs partition
