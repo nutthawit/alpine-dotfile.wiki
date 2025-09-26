@@ -11,7 +11,7 @@ SYSLINUX_PART=${CHROOT_DIR}/EFI/syslinux
 TIMEZONE=Asia/Bangkok
 ```
 
-## On build machine (LiveCD machine)
+## On LiveCD
 
 Install `alpine-chroot-install`
 
@@ -21,7 +21,7 @@ git clone https://github.com/alpinelinux/alpine-chroot-install.git
 sudo make install
 ```
 
-## On target machine (Host machine)
+## On Target
 
 Create BTRFS partition
 
