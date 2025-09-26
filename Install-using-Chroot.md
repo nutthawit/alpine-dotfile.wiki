@@ -66,13 +66,12 @@ mkdir -p ${CHROOT_DIR}/boot/EFI/syslinux
 mount ${ESP_PART} ${CHROOT_DIR}/boot/EFI
 ```
 
-Install *alpine base system* on chroot directory
-
+Install *alpine base-system* to chroot dir
 ```sh
 sudo alpine-chroot-install
 ```
 
-Enter the chroot directory
+Enter chroot
 
 ```sh
 ${CHROOT_DIR}/enter-chroot
