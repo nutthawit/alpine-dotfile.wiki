@@ -77,8 +77,8 @@ Re-define variables
 
 ```sh
 DISK_DRIVE=/dev/nvme0n1
-ESP_PART=${DISK_DRIVE}p1
-ROOT_PART=${DISK_DRIVE}p2
+ESP_PART="${DISK_DRIVE}p1"
+ROOT_PART="${DISK_DRIVE}p2"
 CHROOT_DIR=/alpine
 TIMEZONE=Asia/Bangkok
 SYSLINUX_PART=${CHROOT_DIR}/EFI/syslinux
