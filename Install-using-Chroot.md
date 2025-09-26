@@ -140,20 +140,10 @@ apk add syslinux
 dd bs=440 count=1 conv=notrunc if=/usr/share/syslinux/gptmbr.bin of=$DISK_DRIVE
 ```
 
-```sh
-cp -r /usr/lib/syslinux/efi64/* /boot/EFI/syslinux
-```
-
 2. Install required Syslinux binaries
 
 ```sh
-extlinux --install /boot/syslinux
-```
-
-3. Change name from *extlinux.conf* to *syslinux.cfg*
-
-```sh
-mv ${SYSLINUX_PART}/extlinux.conf ${SYSLINUX_PART}/syslinux.cfg
+extlinux --install $SYSLINUX_PART
 ```
 
 4. Update content of `/mnt/EFI/syslinux/syslinux.cfg`
