@@ -1,4 +1,4 @@
-## Prerequisite
+## On LiveCD
 
 Define variables for use throughout this document.
 
@@ -10,8 +10,6 @@ CHROOT_DIR=/alpine
 SYSLINUX_PART=${CHROOT_DIR}/EFI/syslinux
 TIMEZONE=Asia/Bangkok
 ```
-
-## On LiveCD
 
 Install `alpine-chroot-install`
 
