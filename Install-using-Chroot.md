@@ -27,7 +27,7 @@ alias p="parted -sa optimal ${DISK_DRIVE}"
 p mklabel gpt
 p mkpart p 0G 1G
 p mkpart p 1G 100%
-p set 1 bios_grub
+p set 1 esp
 mkfs.vfat -F32 ${ESP_PART}
 mkfs.btrfs -L ALPINE -n 32k ${ROOT_PART}
 ```
