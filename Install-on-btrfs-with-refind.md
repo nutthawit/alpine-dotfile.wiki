@@ -18,7 +18,8 @@ p mkpart p 0G 1G
 p mkpart p 1G 100%
 p set 1 esp
 mkfs.vfat -F32 ${ESP} 
-mkfs.btrfs -L ALPINE ${ROOT}
+mkfs.btrfs -L ALPINE -n 32k ${ROOT_PART}
 ```
 
 > [Ref: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt)
+> [What is `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
