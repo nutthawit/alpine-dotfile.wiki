@@ -87,6 +87,8 @@ SYSLINUX_PART=${CHROOT_DIR}/EFI/syslinux
 Preparing init services [reference](https://wiki.alpinelinux.org/wiki/Alpine_Linux_in_a_chroot#Using_chroot_for_other_purposes)
 
 ```sh
+apk add openrc
+
 rc-update add devfs sysinit
 rc-update add dmesg sysinit
 rc-update add mdev sysinit
