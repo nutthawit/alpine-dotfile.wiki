@@ -46,9 +46,9 @@ Install the base system
 ```sh
 mount -o compress=zstd,subvol=@ ${ROOT} ${CHROOT}
 mkdir -p ${CHROOT}/home
-mount -o compress=zstd,subvol=home ${ROOT_PART} ${CHROOT}/home
+mount -o compress=zstd,subvol=home ${ROOT} ${CHROOT}/home
 mkdir -p ${CHROOT}/var
-mount -o compress=zstd,subvol=var ${ROOT_PART} ${CHROOT}/var
+mount -o compress=zstd,subvol=var ${ROOT} ${CHROOT}/var
 mkdir -p ${CHROOT}/boot
 mount ${ESP_PART} ${CHROOT}/boot
 
