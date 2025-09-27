@@ -97,4 +97,4 @@ menuentry "Alpine Linux" {
 }
 ```
 
-> Get uuid by: `blkid | grep ${ROOT}
+> Get uuid by: `blkid | grep ${ROOT}`
