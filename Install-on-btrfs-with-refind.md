@@ -95,7 +95,7 @@ cp /usr/share/refind/refind_x64.efi "${ESP_MOUNT}/EFI/BOOT/bootx64.efi"
 cp /usr/share/refind/refind.conf-sample "${ESP_MOUNT}/EFI/BOOT/refind.conf"
 cp -r /usr/share/refind/icons "${ESP_MOUNT}/EFI/BOOT"
 wget -O "Alpine_Linux_Logo.png" "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_Logo_Alpine_Linux.svg/436px-New_Logo_Alpine_Linux.svg.png?20240116052102"
-mv Alpine_linux_Logo.png "${ESP_MOUNT}/EFI/BOOT/icons/"
+mv Alpine_Linux_Logo.png "${ESP_MOUNT}/EFI/BOOT/icons/"
 ```
 
 > [For more detail look at **REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
@@ -104,7 +104,7 @@ Append boot entry to `"${ESP_MOUNT}/EFI/refind/refind.conf`
 
 ```sh
 menuentry "Alpine Linux" {
-    icon     /EFI/refind/icons/Alpine_linux_Logo.png
+    icon     /EFI/refind/icons/Alpine_Linux_Logo.png
     volume   ROOT
     loader   /vmlinuz-lts
     initrd   /initramfs-lts
