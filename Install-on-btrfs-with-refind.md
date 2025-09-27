@@ -4,6 +4,14 @@ First you need a network connection
 setup-interfaces
 ```
 
+Then start sshd server
+
+```sh
+setup-sshd
+```
+
+> Make sure you select openssh because it's pre-installed on the LiveCD. If you select dropbear, you'll need a network connection to install it, but your repositories won't be set up yet, meaning you can't install anything from the internet.
+
 Quick setup basic configuration with *answer file*
 
 ```sh
