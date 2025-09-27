@@ -1,3 +1,9 @@
+First you need a network connection
+
+```sh
+setup-interfaces
+```
+
 Quick setup basic configuration with *answer file*
 
 ```sh
