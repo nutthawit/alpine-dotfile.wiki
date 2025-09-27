@@ -129,13 +129,11 @@ Update `/etc/fstab`
 ``UUID=<BTRFS_UUID_HERE> /var                    btrfs   subvol=var,compress=zstd:1 0 0``
 ```
 
-Exist chroot and then use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM,
+*Exist chroot* and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM,
 
 ```sh
-exit
-
 apk add efibootmgr
-efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/refind/refind_x64.efi --label "rEFInd Boot Manager" --unicode
+efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/BOOT/bootx64.efi --label "rEFInd Boot Manager" --unicode
 ```
 
 ---
