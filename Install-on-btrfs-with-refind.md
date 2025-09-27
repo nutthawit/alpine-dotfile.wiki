@@ -108,6 +108,7 @@ menuentry "Alpine Linux" {
 }
 ```
 
-> <span style="color:red">Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.</span>
-
 > Get uuid by: `blkid | grep ${ROOT}`
+
+> [!WARNING]
+> Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.
