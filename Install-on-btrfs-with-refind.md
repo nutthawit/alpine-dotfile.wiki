@@ -53,6 +53,48 @@ mkdir -p ${CHROOT}/boot
 mount ${ESP_PART} ${CHROOT}/boot
 
 BOOTLOADER=none setup-disk -m sys ${CHROOT}
+
+chroot ${CHROOT}
 ```
 
 > [Available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
+
+As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. 
+
+Upgrade to Edge and enable the testing repo by edit file `/etc/apk/repositories` with below content:
+
+```ini
+http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/main
+http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/community
+@testing http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/testing
+```
+
+After making changes to `/etc/apk/repositories` you should update the package index using: 
+
+```sh
+apk update
+```
+
+> [Read more about *Managing repository* topic](https://wiki.alpinelinux.org/wiki/Repositories#Managing_repositories)
+
+Install bootloader
+
+```sh
+apk add refind@testing
+refind-install --usedefault ${ESP}
+mkrlconf
+```
+
+Add boot entry to `/boot/EFI/refind/refind.conf`
+
+```sh
+menuentry "Alpine Linux" {
+    icon     /EFI/refind/icons/os_alpine.png
+    volume   ROOT
+    loader   @/boot/vmlinuz-lts
+    initrd   @/boot/initramfs-lts
+    options  "root=UUID=<YOUR_UUID_HERE> rw rootflags=subvol=@ rootfstype=btrfs"
+}
+```
+
+> Get uuid by: `blkid | grep ${ROOT}
