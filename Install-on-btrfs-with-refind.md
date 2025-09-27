@@ -19,7 +19,7 @@ Quick setup basic configuration with *answer file*
 
 ```sh
 wget -O answerfile https://raw.githubusercontent.com/nutthawit/alpine-dotfile/refs/heads/main/answerfile
-setup-alpine -c answerfile
+setup-alpine -f answerfile
 ```
 
 Partitioning
