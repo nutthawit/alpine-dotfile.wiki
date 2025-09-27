@@ -12,7 +12,7 @@ DISK=/dev/nvme0n1
 ROOT=/dev/nvme0n1p2
 ESP=/dev/nvme0n1p1
 
-apk add btrfs-progs
+apk add btrfs-progs parted
 
 alias p="parted -sa optimal ${DISK}"
 p mklabel gpt
@@ -25,7 +25,7 @@ mkfs.btrfs -f -L ALPINE -n 32k ${ROOT}
 
 > [Ref: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt)
 
-> [If you want to know about option `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
+> [For more info about option `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
 
 Create btrfs subvolume
 
@@ -39,7 +39,7 @@ btrfs subvolume create ${CHROOT}/var
 umount ${CHROOT}
 ```
 
-> [Why we separate @, /home, /var](https://sysguides.com/install-fedora-42-with-snapshot-and-rollback-support#1-partitions-and-subvolumes-layout)
+> [The reason behind why we separate @, /home, /var](https://sysguides.com/install-fedora-42-with-snapshot-and-rollback-support#1-partitions-and-subvolumes-layout)
 
 Install the base system
 
@@ -61,7 +61,7 @@ ESP=/dev/nvme0n1p1
 ESP_MOUNT=/boot
 ```
 
-> [Available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
+> [List of available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
 
 As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. 
 
@@ -112,3 +112,9 @@ menuentry "Alpine Linux" {
 
 > [!WARNING]
 > Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.
+
+> [For more detail took at **REFInd#For_manual_boot_stanzas** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas)
+
+---
+
+This article was inspired by ***[Install Alpine on a btrfs filesystem with refind as boot manager](https://wiki.alpinelinux.org/wiki/Install_Alpine_on_a_btrfs_filesystem_with_refind_as_boot_manager)***
