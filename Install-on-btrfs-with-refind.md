@@ -54,7 +54,11 @@ mount ${ESP} ${CHROOT}/boot
 
 BOOTLOADER=none setup-disk -m sys ${CHROOT}
 
-chroot ${CHROOT}
+mount -o bind /dev ${CHROOT}/dev
+mount -t proc none ${CHROOT}/proc
+mount -o bind /sys ${CHROOT}/sys
+
+chroot ${CHROOT} /bin/ash -l
 DISK=/dev/nvme0n1
 ROOT=/dev/nvme0n1p2
 ESP=/dev/nvme0n1p1
