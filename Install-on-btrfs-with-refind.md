@@ -55,8 +55,10 @@ mount ${ESP} ${CHROOT}/boot
 BOOTLOADER=none setup-disk -m sys ${CHROOT}
 
 chroot ${CHROOT}
+DISK=/dev/nvme0n1
 ROOT=/dev/nvme0n1p2
 ESP=/dev/nvme0n1p1
+ESP_MOUNT=/boot
 ```
 
 > [Available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
@@ -79,24 +81,33 @@ apk update
 
 > [Read more about *Managing repository* topic](https://wiki.alpinelinux.org/wiki/Repositories#Managing_repositories)
 
-Install bootloader
+Manual install rEFInd
 
 ```sh
 apk add refind@testing
-refind-install --usedefault ${ESP}
-mkrlconf
+
+mkdir -p "${ESP_MOUNT}/EFI/BOOT"
+cp /usr/share/refind/refind_x64.efi "${ESP_MOUNT}/EFI/BOOT/bootx64.efi"
+efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/refind/refind_x64.efi --label "rEFInd Boot Manager" --unicode
+mkdir -p "${ESP_MOUNT}/EFI/refind"
+cp /usr/share/refind/refind.conf-sample "${ESP_MOUNT}/EFI/refind/refind.conf"
+cp -r /usr/share/refind/icons "${ESP_MOUNT}/EFI/refind"
 ```
 
-Add boot entry to `/boot/EFI/refind/refind.conf`
+> [For more detail look at **REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
+
+Add boot entry to `"${ESP_MOUNT}/EFI/refind/refind.conf`
 
 ```sh
 menuentry "Alpine Linux" {
     icon     /EFI/refind/icons/os_alpine.png
     volume   ROOT
-    loader   @/boot/vmlinuz-lts
-    initrd   @/boot/initramfs-lts
+    loader   /vmlinuz-lts
+    initrd   /initramfs-lts
     options  "root=UUID=<YOUR_UUID_HERE> rw rootflags=subvol=@ rootfstype=btrfs"
 }
 ```
+
+> <span style="color:red">Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.</span>
 
 > Get uuid by: `blkid | grep ${ROOT}`
