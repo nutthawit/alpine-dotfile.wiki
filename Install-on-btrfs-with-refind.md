@@ -130,16 +130,21 @@ mv Alpine_Linux_Logo.png "${ESP_MOUNT}/EFI/BOOT/icons/"
 
 > [For more detail look at **REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
 
-Append boot entry to `"${ESP_MOUNT}/EFI/refind/refind.conf`
+Append boot entry to `"${ESP_MOUNT}/EFI/BOOT/refind.conf`
 
 ```sh
+BTRFS_UUID=$(blkid -o export ${ROOT} | grep UUID | awk -F'=' '{print $3}' | awk '{print $1}' | sed 's/"//g')
+tee -a "${ESP_MOUNT}/EFI/BOOT/refind.conf" << EOF
+
+# Alpine Linux
 menuentry "Alpine Linux" {
-    icon     /EFI/refind/icons/Alpine_Linux_Logo.png
-    volume   ROOT
-    loader   /vmlinuz-lts
-    initrd   /initramfs-lts
-    options  "root=UUID=<YOUR_UUID_HERE> rw rootflags=subvol=@ rootfstype=btrfs"
+    icon      /EFI/refind/icons/Alpine_Linux_Logo.png
+    volume    ROOT
+    loader    /vmlinuz-lts
+    initrd    /initramfs-lts
+    options   "root=UUID=$BTRFS_UUID rw rootflags=subvol=@ rootfstype=btrfs"
 }
+EOF
 ```
 
 > Get uuid by: `blkid | grep ${ROOT}`
