@@ -95,7 +95,11 @@ ESP_MOUNT=/boot
 
 As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. 
 
-Upgrade to Edge and enable the testing repo by edit file `/etc/apk/repositories` with below content:
+Upgrade to Edge and enable the testing repo by edit file `/etc/apk/repositories` with below content
+
+```sh
+vi /etc/apk/repositories
+```
 
 ```ini
 http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/main
