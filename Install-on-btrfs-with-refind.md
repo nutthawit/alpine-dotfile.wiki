@@ -155,7 +155,7 @@ EOF
 > [For more detail took at **REFInd#For_manual_boot_stanzas** on wiki.archlinux.org](https://wiki.archlinux.org/title/
 REFInd#For_manual_boot_stanzas)
 
-*Exit chroot* and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM,
+***Exit chroot*** and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM
 
 ```sh
 apk add efibootmgr
