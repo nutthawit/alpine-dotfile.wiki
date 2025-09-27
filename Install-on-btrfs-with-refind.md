@@ -55,6 +55,8 @@ mount ${ESP} ${CHROOT}/boot
 BOOTLOADER=none setup-disk -m sys ${CHROOT}
 
 chroot ${CHROOT}
+ROOT=/dev/nvme0n1p2
+ESP=/dev/nvme0n1p1
 ```
 
 > [Available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
