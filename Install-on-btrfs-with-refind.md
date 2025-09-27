@@ -4,6 +4,8 @@ First you need a network connection
 setup-interfaces
 ```
 
+> If your **interface** can't automatically get a DHCP address, , you need to restart the `networking` service by running: `rc-service networking restart`
+
 Then start sshd server and set root password
 
 ```sh
