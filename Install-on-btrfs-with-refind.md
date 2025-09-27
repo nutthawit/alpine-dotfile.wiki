@@ -50,7 +50,7 @@ mount -o compress=zstd,subvol=home ${ROOT} ${CHROOT}/home
 mkdir -p ${CHROOT}/var
 mount -o compress=zstd,subvol=var ${ROOT} ${CHROOT}/var
 mkdir -p ${CHROOT}/boot
-mount ${ESP_PART} ${CHROOT}/boot
+mount ${ESP} ${CHROOT}/boot
 
 BOOTLOADER=none setup-disk -m sys ${CHROOT}
 
