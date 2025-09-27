@@ -138,7 +138,7 @@ tee -a "${ESP_MOUNT}/EFI/BOOT/refind.conf" << EOF
 
 # Alpine Linux
 menuentry "Alpine Linux" {
-    icon      /EFI/refind/icons/Alpine_Linux_Logo.png
+    icon      /EFI/BOOT/icons/Alpine_Linux_Logo.png
     volume    ROOT
     loader    /vmlinuz-lts
     initrd    /initramfs-lts
