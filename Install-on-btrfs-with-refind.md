@@ -7,7 +7,7 @@ setup-interfaces
 Quick setup basic configuration with *answer file*
 
 ```sh
-git clone https://github.com/nutthawit/alpine-dotfile/answerfile
+wget -O answerfile https://raw.githubusercontent.com/nutthawit/alpine-dotfile/refs/heads/main/answerfile
 setup-alpine -c answerfile
 ```
 
