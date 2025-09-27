@@ -92,7 +92,6 @@ apk add refind@testing
 
 mkdir -p "${ESP_MOUNT}/EFI/BOOT"
 cp /usr/share/refind/refind_x64.efi "${ESP_MOUNT}/EFI/BOOT/bootx64.efi"
-efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/refind/refind_x64.efi --label "rEFInd Boot Manager" --unicode
 mkdir -p "${ESP_MOUNT}/EFI/refind"
 cp /usr/share/refind/refind.conf-sample "${ESP_MOUNT}/EFI/refind/refind.conf"
 cp -r /usr/share/refind/icons "${ESP_MOUNT}/EFI/refind"
@@ -100,7 +99,7 @@ cp -r /usr/share/refind/icons "${ESP_MOUNT}/EFI/refind"
 
 > [For more detail look at **REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
 
-Add boot entry to `"${ESP_MOUNT}/EFI/refind/refind.conf`
+Append boot entry to `"${ESP_MOUNT}/EFI/refind/refind.conf`
 
 ```sh
 menuentry "Alpine Linux" {
@@ -117,7 +116,26 @@ menuentry "Alpine Linux" {
 > [!WARNING]
 > Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.
 
-> [For more detail took at **REFInd#For_manual_boot_stanzas** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas)
+> [For more detail took at **REFInd#For_manual_boot_stanzas** on wiki.archlinux.org](https://wiki.archlinux.org/title/
+REFInd#For_manual_boot_stanzas)
+
+Update `/etc/fstab`
+
+```sh
+``UUID=<BTRFS_UUID_HERE> /                       btrfs   subvol=@,compress=zstd:1 0 0``
+``UUID=<ESP_UUID_HERE>   /boot/efi               vfat    umask=0077,shortname=winnt 0 2``
+``UUID=<BTRFS_UUID_HERE> /home                   btrfs   subvol=home,compress=zstd:1 0 0``
+``UUID=<BTRFS_UUID_HERE> /var                    btrfs   subvol=var,compress=zstd:1 0 0``
+```
+
+Exist chroot and xxx
+
+```sh
+exit
+
+apk add efibootmgr
+efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/refind/refind_x64.efi --label "rEFInd Boot Manager" --unicode
+```
 
 ---
 
