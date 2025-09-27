@@ -32,7 +32,7 @@ Create btrfs subvolume
 ```sh
 CHROOT=/mnt
 
-mount ${ROOT} ${CHROOT}
+mount ${ROOT} ${CHROOT} -t btrfs
 btrfs subvolume create ${CHROOT}/@
 btrfs subvolume create ${CHROOT}/home
 btrfs subvolume create ${CHROOT}/var
