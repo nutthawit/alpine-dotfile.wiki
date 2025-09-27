@@ -1,3 +1,10 @@
+Quick setup basic configuration with *answer file*
+
+```sh
+git clone https://github.com/nutthawit/alpine-dotfile/answerfile
+setup-alpine -c answerfile
+```
+
 Partitioning
 
 Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. Here is a partitioning scheme:
