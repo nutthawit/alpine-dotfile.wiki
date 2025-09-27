@@ -120,15 +120,6 @@ menuentry "Alpine Linux" {
 > [For more detail took at **REFInd#For_manual_boot_stanzas** on wiki.archlinux.org](https://wiki.archlinux.org/title/
 REFInd#For_manual_boot_stanzas)
 
-Update `/etc/fstab`
-
-```sh
-``UUID=<BTRFS_UUID_HERE> /                       btrfs   subvol=@,compress=zstd:1 0 0``
-``UUID=<ESP_UUID_HERE>   /boot/efi               vfat    umask=0077,shortname=winnt 0 2``
-``UUID=<BTRFS_UUID_HERE> /home                   btrfs   subvol=home,compress=zstd:1 0 0``
-``UUID=<BTRFS_UUID_HERE> /var                    btrfs   subvol=var,compress=zstd:1 0 0``
-```
-
 *Exist chroot* and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM,
 
 ```sh
