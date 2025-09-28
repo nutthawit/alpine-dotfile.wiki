@@ -114,7 +114,7 @@ In this example, we assume you have a laptop with:
 - ***a directory or subvolume*** `/mnt/btr_pool/btrbk_snapshots` which will hold the btrbk snapshots (for my case it's direcotry),
 - a backup disk having a btrfs volume mounted as `/mnt/btr_backup`, ***containing a subvolume or directory*** `x509fa` for the incremental backups.
 
-> 📢 I named the directories inside /mnt/btr_backup after my laptop names: x509fa and lat3430.
+> 📢 I named the directories inside /mnt/btr_backup after my laptop names: `x509fa` and `lat3430`, to keep the backups for each system separate.
 
 You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk](https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk)
 
