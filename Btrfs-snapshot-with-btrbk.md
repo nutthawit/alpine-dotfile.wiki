@@ -14,7 +14,7 @@ echo "${ROOT} ${BTR_POOL} btrfs subvolid=5,noatime 0 0" | tee -a /etc/fstab
 mount
 ```
 
-> 💡 subvolid=5 is known as the fs_tree. The fs_tree is automatically created when you create a Btrfs filesystem using mkfs.btrfs.
+> 💡 subvolid=5 is known as the fs_tree. The fs_tree is automatically created when you create a Btrfs filesystem using `mkfs.btrfs`
 
 As of now, my subvolume scheme is the following:
 
@@ -24,7 +24,7 @@ As of now, my subvolume scheme is the following:
 | home | /home| /home |
 | var  | /var | /var  |
 
-All subvolumes are children of the top-level (ID 5). This is the output of the command `btrfs subvolume list /`.
+All subvolumes are children of the top-level (ID 5). This is the output of the command `btrfs subvolume list /`
 
 ```sh
 # Output of `btrfs subvolume list /`
