@@ -85,9 +85,6 @@ If it works as expected, configure a busybox `crond` to run `btrbk` hourly:
 ```sh
 touch /etc/periodic/hourly/btrbk && chmod +x /etc/periodic/hourly/btrbk
 vi /etc/periodic/hourly/btrbk
-
-#!/bin/sh
-exec /usr/bin/btrbk -q run
 ```
 
 Add following content to `/etc/periodic/hourly/btrbk`:
