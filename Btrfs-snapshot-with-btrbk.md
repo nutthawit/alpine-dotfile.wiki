@@ -105,4 +105,16 @@ Snapshots will now be created every hour. All snapshots are preserved for at lea
 
 You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine](https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine)
 
+---
+
+Case: Backups to USB Disk
+
+In this example, we assume you have a laptop with:
+- a disk having a btrfs root subvolume (subvolid=5) mounted on `/mnt/btr_pool`, containing a subvolume `@` for the root filesystem (i.e. mounted on /) and a subvolume `home` for the user data,
+- ***a directory or subvolume*** `/mnt/btr_pool/btrbk_snapshots` which will hold the btrbk snapshots (for my case it's direcotry),
+- a backup disk having a btrfs volume mounted as `/mnt/btr_backup`, ***containing a subvolume or directory*** `x509fa` for the incremental backups.
+
+> For my case: I have 2 separate laptops named x509fa and lat3430
+
+You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk](https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk)
 
