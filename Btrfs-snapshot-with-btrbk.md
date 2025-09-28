@@ -24,17 +24,15 @@ As of now, my subvolume scheme is the following:
 | home | /home| /home |
 | var  | /var | /var  |
 
-All subvolumes are children of the top-level (ID 5). This is the output of the command `btrfs subvolume list /`
+All subvolumes are children of the top-level (ID 5). This is the output of my `btrfs subvolume list /` command.
 
 ```sh
-# Output of `btrfs subvolume list /`
-
 ID 256 gen 176 top level 5 path @
 ID 257 gen 10 top level 5 path home
 ID 258 gen 173 top level 5 path var
 ```
 
-And this is my `/etc/fstab`. Focus on the first three lines
+And this is my `/etc/fstab`. Focus on the first three lines.
 
 ```sh
 UUID=f6cfb7d1-dbcf-4680-830c-2f6aa89d8c50       /       btrfs   rw,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@ 0 1
@@ -46,5 +44,61 @@ UUID=68D7-7AE4  /boot   vfat    rw,relatime,fmask=0022,dmask=0022,codepage=437,i
 tmpfs   /tmp    tmpfs   nosuid,nodev    0       0
 /dev/nvme0n1p2 /mnt/btr_pool btrfs subvolid=5,noatime 0 0
 ```
+
+---
+
+Case: Local Regular Snapshots (time-machine)
+
+Let's assume you need regular snapshots of your / directory, which is located in the subvolume `/` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
+
+First create `btrbk_snapshots` directory
+
+```sh
+mkdir /mnt/btr_pool/btrbk_snapshots
+```
+
+And create `/etc/btrbk/btrbk.conf` with following content:
+
+```sh
+compat busybox
+
+timestamp_format long
+snapshot_preserve_min 18h
+snapshot_preserve 48h
+
+snapshot_dir /mnt/btr_pool/btrbk_snapshots
+subvolume /mnt/btr_pool/@
+```
+
+> 🚧 The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [reference](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
+
+> For more options that btrbk.conf support look at [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
+
+Start a dry run (-n, --dry-run):
+
+```sh
+btrbk run -n
+```
+
+If it works as expected, configure a busybox `crond` to run `btrbk` hourly:
+
+```sh
+touch /etc/periodic/hourly/btrbk && chmod +x /etc/periodic/hourly/btrbk
+vi /etc/periodic/hourly/btrbk
+
+#!/bin/sh
+exec /usr/bin/btrbk -q run
+```
+
+Add following content to `/etc/periodic/hourly/btrbk`:
+
+```sh
+#!/bin/sh
+exec /usr/bin/btrbk -q run
+```
+
+Snapshots will now be created every hour. All snapshots are preserved for at least 18 hours (`snapshot_preserve_min`), whether they are created by the cron job or manually by calling `sudo btrbk run` on the command line. Additionally, 48 hourly snapshots are preserved (`snapshot_preserve`).
+
+> Read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine](https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine)
 
 
