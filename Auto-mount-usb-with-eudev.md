@@ -185,8 +185,8 @@ This tutorial is inspried by [this article](https://opensource.com/article/18/11
 
 ---
 
-Reference
+References:
 
-[An introduction to Udev: The Linux subsystem for managing device events](https://opensource.com/article/18/11/udev)
+- [An introduction to Udev: The Linux subsystem for managing device events](https://opensource.com/article/18/11/udev)
 
-[Writing udev rules](https://www.reactivated.net/writing_udev_rules.html)
+- [Writing udev rules](https://www.reactivated.net/writing_udev_rules.html)
