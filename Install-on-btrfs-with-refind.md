@@ -45,7 +45,7 @@ p mklabel gpt
 p mkpart p 0G 1G
 p mkpart p 1G 100%
 p set 1 esp
-mkfs.vfat -F32 ${ESP} 
+mkfs.vfat -F32 ${ESP}
 mkfs.btrfs -f -L ALPINE -n 32k ${ROOT}
 ```
 
@@ -96,7 +96,7 @@ ESP_MOUNT=/boot
 
 > [List of available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
 
-As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. 
+As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository.
 
 Upgrade to Edge and enable the testing repo by edit file `/etc/apk/repositories` with below content
 
@@ -110,7 +110,7 @@ http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/community
 @testing http://<KEEP_YOUR_MIRROR_URL_HERE>/alpine/edge/testing
 ```
 
-After making changes to `/etc/apk/repositories` you should update the package index using: 
+After making changes to `/etc/apk/repositories` you should update the package index using:
 
 ```sh
 apk update

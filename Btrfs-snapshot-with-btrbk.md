@@ -47,7 +47,7 @@ tmpfs   /tmp    tmpfs   nosuid,nodev    0       0
 
 ---
 
-Case: Local Regular Snapshots (time-machine)
+**Example: Local Regular Snapshots (time-machine)**
 
 Let's assume you need regular snapshots of your / directory, which is located in the subvolume `/` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
 
@@ -71,6 +71,8 @@ subvolume /mnt/btr_pool/@
 ```
 
 > 🚧 The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [reference](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
+
+> `snapshot_dir` is directory in which the btrfs snapshots are created, relative to <volume-directory> of the volume section
 
 > For more options that btrbk.conf support look at [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
 
@@ -107,14 +109,159 @@ You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example
 
 ---
 
-Case: Backups to USB Disk
+**Example: Automatically make incremental Btrfs snapshots to the thumb drive for external backup**
 
-In this example, we assume you have a laptop with:
-- a disk having a btrfs root subvolume (subvolid=5) mounted on `/mnt/btr_pool`, containing a subvolume `@` for the root filesystem (i.e. mounted on /) and a subvolume `home` for the user data,
-- ***a directory or subvolume*** `/mnt/btr_pool/btrbk_snapshots` which will hold the btrbk snapshots (for my case it's direcotry),
-- a backup disk having a btrfs volume mounted as `/mnt/btr_backup`, ***containing a subvolume or directory*** `x509fa` for the incremental backups.
+In this example, we will create `udev` rules to automatically make incremental Btrfs snapshots to the thumb drive when it is plugged in.
 
-> 📢 I named the directories inside /mnt/btr_backup after my laptop names: `x509fa` and `lat3430`, to keep the backups for each system separate.
+Format the thump drive to btrfs (assume you thumb drive mount on `/dev/sda`)
 
-You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk](https://github.com/digint/btrbk?tab=readme-ov-file#example-backups-to-usb-disk)
+```sh
+DISK=/dev/sda
+USB=/dev/sda1
+
+alias p="parted -sa optimal ${DISK}"
+p mklabel gpt
+p mkpart p 0G 100%
+mkfs.btrfs -f -L btr_backup -n 32k ${USB}
+```
+
+> The `-L` option is just a label, which you are free to change.
+
+Prepare directory for store snapshots
+
+```sh
+BACKUP=/mnt/btr_backup
+
+mkdir ${BACKUP}
+mount ${USB} ${BACKUP} -t btrfs -o rw,subvolid=5
+mkdir "${BACKUP}/x509fa"
+mkdir "${BACKUP}/lat3430"
+```
+
+> We will use `/mnt/btr_backup` as the path to mount the thumb drive when it is plugged in.
+
+> I created two separate directories inside the thumb drive to separate the backups for my Asus and Dell laptops.
+
+Create btrbk configure file that `target` to usb
+
+```sh
+cat << EOF > /etc/btrbk/btrbk-usb.conf
+# Snapshot to usb
+
+compat busybox
+
+timestamp_format long
+
+snapshot_dir /mnt/btr_pool/btrbk_snapshots
+subvolume /mnt/btr_pool/@
+target /mnt/btr_backup/x509fa
+EOF
+```
+
+> `target` is directory where the backup subvolumes are to be created. read more on `man 5 btrbk.conf`
+
+Create `udev` rule
+
+```sh
+cat << EOF > /etc/udev/rules.d/10-usb-automount.rules
+SUBSYSTEM=="block", ATTRS{idVendor}=="0951", ACTION=="add", RUN+="/usr/local/bin/btrbk-create-incremental-backup-to-usb"
+EOF
+```
+
+> If you never create a `udev` rule before, you can start with [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
+
+Create a script that called by `udev` rule
+
+```sh
+cat << EOF > /usr/local/bin/btrbk-create-incremental-backup-to-usb
+#!/bin/ash
+
+DEVICE=$(/usr/local/bin/get-kingston-usb-node)
+
+# Mount Kingston usb to backup path
+mount $DEVICE /mnt/btr_backup -t btrfs -o rw,subvolid=5
+
+# Create incremental backup to usb
+exec /usr/bin/btrbk -c /etc/btrbk/btrbk-usb.conf -q run
+EOF
+```
+
+Lastly, create a dependency script called `get-kingston-usb-node`. This script will return `/dev/sdX` when I plug in the *Kingston USB drive* that I use to store the backup.
+
+```sh
+cat << EOF > /usr/local/bin/get-kingston-usb-node
+#!/bin/ash
+
+# This should be return: `sdX`
+KINGSTON_SDA_CMD="ls -l /dev/disk/by-id/ | grep Kingston | grep -w '\.\./\.\./sda' | awk '{print \$NF}' | sed 's|^../../||'"
+
+# Execute the command and capture its output
+# We use backticks (`...`) or $(...) for command substitution
+DEVICE_NAME=$(eval "$KINGSTON_SDA_CMD")
+
+# Because my kingston has only 1 partition we can return full path like this:
+echo "/dev/${DEVICE_NAME}1"
+
+# Exit with the status of the last executed command (optional, but good practice)
+exit $?
+EOF
+```
+
+Restart `udev` and test rule by:
+
+```sh
+udevadm control --reload
+udevadm test /dev/sda1
+
+
+calling: test
+version 3.2.14
+This program is for debugging only, it does not run any program
+specified by a RUN key. It may show incorrect results, because
+some values may be different, or not available at a simulation run.
+
+ does not exist, please run udevadm hwdb --update
+Load module index
+timestamp of '/etc/udev/rules.d' changed
+Reading rules file: /etc/udev/rules.d/10-usb-automount.rules
+Reading rules file: /usr/lib/udev/rules.d/50-udev-default.rules
+Reading rules file: /usr/lib/udev/rules.d/60-autosuspend.rules
+Reading rules file: /usr/lib/udev/rules.d/60-block.rules
+```
+
+Counting backward from the end of the output to line 4, you will see that your rule is being read without error.
+
+Now unplug your thumb drive, and reboot a Linux machine.
+
+When your system is back online, plug in your thumb drive and run following command:
+
+```sh
+lsblk
+
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda           8:0    1 115.2G  0 disk
+└─sda1        8:1    1 115.2G  0 part /mnt/btr_backup
+```
+
+You should see `/dev/sda1` mounted at `/mnt/btr_backup`.
+
+Now if you look at `/mnt/btr_backup/x509fa` you will see the same number of snapshots as in `/mnt/btr_pool/btrbk_snapshots`.
+
+```sh
+ls /mnt/btr_backup/x509fa/
+
+@.20250928T2345    @.20250929T0830    @.20250929T1000    @.20250929T1130    @.20250929T1300    @.20250929T1430    @.20250929T1445_1  @.20250929T1454    @.20250929T2035
+@.20250929T0000    @.20250929T0900    @.20250929T1030    @.20250929T1200    @.20250929T1330    @.20250929T1441    @.20250929T1446    @.20250929T1454_1  @.20250929T2035_1
+@.20250929T0800    @.20250929T0930    @.20250929T1100    @.20250929T1230    @.20250929T1400    @.20250929T1445    @.20250929T1447    @.20250929T1454_2
+
+
+ls /mnt/btr_pool/btrbk_snapshots/
+
+@.20250929T0800    @.20250929T1000    @.20250929T1200    @.20250929T1330    @.20250929T1430    @.20250929T1445    @.20250929T1446    @.20250929T1454    @.20250929T1454_2  @.20250929T2035_1
+@.20250929T0900    @.20250929T1100    @.20250929T1300    @.20250929T1400    @.20250929T1441    @.20250929T1445_1  @.20250929T1447    @.20250929T1454_1  @.20250929T2035    @.20250929T2100
+```
+
+> This **incremental** process may take time, depending on the number of your snapshots. You should wait until the last snapshot is received, which you can notice when the name of the last snapshot in the backup directory is the same as the one in the local snapshot directory.
+
+> Notice that my backup (`/mnt/btr_backup/x509fa`) has more snapshots than the local snapshots because my local snapshots are cleaned according to the configuration in `/etc/btrbk/btrbk.conf`.
 
