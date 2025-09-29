@@ -265,3 +265,34 @@ ls /mnt/btr_pool/btrbk_snapshots/
 
 > Notice that my backup (`/mnt/btr_backup/x509fa`) has more snapshots than the local snapshots because my local snapshots are cleaned according to the configuration in `/etc/btrbk/btrbk.conf`.
 
+---
+
+**Restore backup**
+
+Btrbk does not provide any mechanism to restore your backups, this has to be done manually. In the instructions below, we assume that you have a btrfs volume mounted at `/mnt/btr_pool`, and the subvolume you want to restore is at `/mnt/btr_pool/@`.
+
+Identify Subvolume
+
+```sh
+# list snapshots managed by btrbk
+btrbk list snapshots
+
+# alternative: list all subvolumes
+btrbk ls /
+btrbk ls -L /
+```
+
+Restore Backup
+
+```sh
+# copy snapshots from local mounted backup drive
+btrfs send /mnt/btr_backup/x509fa/@.20250928T2345 | btrfs receive /mnt/btr_pool/
+
+# if still present, move broken subvolume away
+mv /mnt/btr_pool/data /mnt/btr_pool/data.BROKEN
+
+# create read-write subvolume
+btrfs subvolume snapshot /mnt/btr_pool/@.20250928T2345 /mnt/btr_pool/@
+```
+
+Reboot a machine
