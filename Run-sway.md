@@ -1,8 +1,10 @@
+Install sway + dependencies
+
 ```sh
 setup-desktop sway
 ```
 
-Because we not using *Authentication agents* like `xfce-polkit`, `mate-polkit`, `polkit-gnome`, `polkit-kde-agent`, thus I will remove `polkit-elogind` package
+Because we not using *Authentication agents* like `xfce-polkit`, `mate-polkit`, `polkit-gnome` or `polkit-kde-agent`, I will remove the `polkit-elogind` package
 
 ```sh
 rc-update del polkit
@@ -10,7 +12,7 @@ rc-service polkit stop
 apk del polkit-elogind
 ```
 
-And we will change from more complex `elogind` to `seatd`
+And we will switch from the more complex `elogind` to `seatd`.
 
 ```sh
 YOUR_USER="tie"
@@ -25,7 +27,7 @@ rc-service seatd start
 adduser $YOUR_USER seat
 ```
 
-Create wrapper script to run sway
+Create a wrapper script to run Sway.
 
 ```sh
 cat << EOF > /usr/local/bin/run-sway
@@ -50,7 +52,7 @@ chmod +x /usr/local/bin/run-sway
 
 > Reference: [Using_a_Wrapper_Script_to_Launch_Sway](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
 
-Create OpenRC init script to create `XDG_RUNTIME_DIR`
+Create a `.start` file to prepare the `XDG_RUNTIME_DIR` directory.
 
 ```sh
 YOUR_GROUP="tie"
