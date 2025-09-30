@@ -1,0 +1,76 @@
+```sh
+setup-desktop sway
+```
+
+Because we not using *Authentication agents* like `xfce-polkit`, `mate-polkit`, `polkit-gnome`, `polkit-kde-agent`, thus I will remove `polkit-elogind` package
+
+```sh
+rc-update del polkit
+rc-service polkit stop
+apk del polkit-elogind
+```
+
+And we will change from more complex `elogind` to `seatd`
+
+```sh
+YOUR_USER="tie"
+
+rc-update del elogind
+rc-service elogind stop
+apk del elogind
+
+apk add seatd dbus
+rc-update add seatd
+rc-service seatd start
+adduser $YOUR_USER seat
+```
+
+Create wrapper script to run sway
+
+```sh
+cat << EOF > /usr/local/bin/run-sway
+#!/bin/sh
+# Session
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=sway
+export XDG_CURRENT_DESKTOP=sway
+export XDG_RUNTIME_DIR=/run/user/`id -u`
+
+# Wayland stuff
+export MOZ_ENABLE_WAYLAND=1
+export QT_QPA_PLATFORM=wayland
+export SDL_VIDEODRIVER=wayland
+export _JAVA_AWT_WM_NONREPARENTING=1
+
+# Launch Sway with a D-Bus server
+exec dbus-run-session sway "$@"
+EOF
+chmod +x /usr/local/bin/run-sway
+```
+
+> Reference: [Using_a_Wrapper_Script_to_Launch_Sway](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
+
+Create OpenRC init script to create `XDG_RUNTIME_DIR`
+
+```sh
+YOUR_GROUP="tie"
+XDG_RUNTIME_DIR=/run/user/`id -u $YOUR_USER`
+
+cat << EOF > /etc/local.d/create-xdg-runtime-dir.start
+#!/bin/sh -eu
+
+# Delete existing directory, create a new one and set permissions
+rm -rf $XDG_RUNTIME_DIR
+mkdir -p $XDG_RUNTIME_DIR
+chown $YOUR_USER:$YOUR_GROUP $XDG_RUNTIME_DIR
+chmod 700 $XDG_RUNTIME_DIR
+EOF
+chmod +x /etc/local.d/create-xdg-runtime-dir.start
+rc-update add local default
+```
+
+> Read more about [/etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
+
+Reboot a linux machine
+
+When your machine is back online, login with your normal user and execute `run-sway`.
