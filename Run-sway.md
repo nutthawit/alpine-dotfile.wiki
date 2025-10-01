@@ -27,6 +27,12 @@ rc-service seatd start
 adduser $YOUR_USER seat
 ```
 
+We also remove Xwayland
+
+```sh
+apk del xwayland
+```
+
 Create a wrapper script to run Sway.
 
 ```sh
