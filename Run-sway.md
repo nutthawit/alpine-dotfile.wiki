@@ -81,4 +81,14 @@ rc-update add local default
 
 Reboot a linux machine
 
-When your machine is back online, login with your normal user and execute `run-sway`.
+When your machine is back online, login with your *normal user*. Sway should run immediately
+
+Install firefox and Thai font
+
+```sh
+doas apk add firefox font-noto font-noto-thai
+doas fc-cache -fv
+```
+
+
+
