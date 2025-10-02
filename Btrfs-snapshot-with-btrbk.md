@@ -52,7 +52,7 @@ tmpfs   /tmp    tmpfs   nosuid,nodev    0       0
 
 **Example: Local Regular Snapshots (time-machine)**
 
-Let's assume you need regular snapshots of your / directory, which is located in the subvolume `/` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
+Let's assume you need regular snapshots of your `/` directory (root fs), which is located in the subvolume named `@` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
 
 First create `btrbk_snapshots` directory
 
@@ -73,7 +73,8 @@ snapshot_dir /mnt/btr_pool/btrbk_snapshots
 subvolume /mnt/btr_pool/@
 ```
 
-> 🚧 The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [reference](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
+> [!CAUTION]
+> The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [reference](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
 
 > `snapshot_dir` is directory in which the btrfs snapshots are created, relative to <volume-directory> of the volume section
 
