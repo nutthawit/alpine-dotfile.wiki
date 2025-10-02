@@ -50,7 +50,7 @@ tmpfs   /tmp    tmpfs   nosuid,nodev    0       0
 
 ---
 
-**Example: Local Regular Snapshots (time-machine)**
+**Local Regular Snapshots (time-machine)**
 
 Let's assume you need regular snapshots of your `/` directory (root fs), which is located in the subvolume named `@` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
 
@@ -63,18 +63,20 @@ mkdir /mnt/btr_pool/btrbk_snapshots
 And create `/etc/btrbk/btrbk.conf` with following content:
 
 ```sh
+# Local snapshot
+
 compat busybox
 
 timestamp_format long
-snapshot_preserve_min 18h
-snapshot_preserve 48h
+snapshot_preserve_min 8h
+snapshot_preserve 16h
 
 snapshot_dir /mnt/btr_pool/btrbk_snapshots
 subvolume /mnt/btr_pool/@
 ```
 
 > [!CAUTION]
-> The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [Read more](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk).
+> The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [Read more](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
 
 > `snapshot_dir` is directory in which the btrfs snapshots are created. For more options that `btrbk.conf` support look at [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
 
@@ -87,8 +89,9 @@ btrbk run -n
 If it works as expected, configure a busybox `crond` to run `btrbk` hourly:
 
 ```sh
-touch /etc/periodic/hourly/btrbk && chmod +x /etc/periodic/hourly/btrbk
-vi /etc/periodic/hourly/btrbk
+mkdir /etc/periodic/30min
+touch /etc/periodic/30min/btrbk && chmod +x /etc/periodic/30min/btrbk
+vi /etc/periodic/30min/btrbk
 ```
 
 Add following content to `/etc/periodic/hourly/btrbk`:
@@ -105,15 +108,15 @@ rc-service crond start
 rc-update add crond
 ```
 
-Snapshots will now be created every hour. All snapshots are preserved for at least 18 hours (`snapshot_preserve_min`), whether they are created by the cron job or manually by calling `sudo btrbk run` on the command line. Additionally, 48 hourly snapshots are preserved (`snapshot_preserve`).
+Snapshots will now be created every 30 min. All snapshots are preserved for at least 8 hours (`snapshot_preserve_min`), whether they are created by the cron job or manually by calling `sudo btrbk run` on the command line. Additionally, 16 hourly snapshots are preserved (`snapshot_preserve`).
 
 You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine](https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine)
 
 ---
 
-**Example: Automatically make incremental Btrfs snapshots to the thumb drive for external backup**
+**Automatically make incremental Btrfs snapshots to the thumb drive for external backup**
 
-In this example, we will create `udev` rules to automatically make incremental Btrfs snapshots to the thumb drive when it is plugged in.
+In this section, we will create `udev` rules to automatically make incremental Btrfs snapshots to the thumb drive when it is plugged in.
 
 Format the thump drive to btrfs (assume you thumb drive mount on `/dev/sda`)
 
