@@ -15,7 +15,7 @@ passwd
 
 > Make sure you select `openssh` because it's pre-installed on the LiveCD. If you select `dropbear`, you'll need a network connection to install it, but your repositories won't be set up yet, meaning you can't install anything from the internet.
 
-> When prompt ask about: ***Allow root ssh login? ('?' for help) [prohibit-password]*** answer ***Yes***
+> When prompt ask about: `Allow root ssh login? ('?' for help) [prohibit-password]` answer ***Yes***
 
 Quick setup basic configuration with *answer file*
 
