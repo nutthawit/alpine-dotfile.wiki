@@ -3,8 +3,10 @@ Install `btrbk`
 ```sh
 apk add btrbk
 ```
+> [!WARNING]
+> Mounting `subvolid=5` is ***mandatory*** if you want to backup your root filesystem `/`
 
-Mounting `subvolid=5` is ***mandatory*** if you want to backup your root filesystem `/`
+Mount root partition to `/mnt/btr_pool` and add entry to `/etc/fstab`
 
 ```
 ROOT=/dev/nvme0n1p2
