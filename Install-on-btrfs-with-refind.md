@@ -31,7 +31,7 @@ Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 
 | Num | Start | End | Mount | Flags |
 |-----|-------|-----|-------|-------|
 | 1   | 0G    | 1G  | /boot | esp   |
-| 2   | 1G    | -0G | /     |       |
+| 2   | 1G    | 100%| /     |       |
 
 ```sh
 DISK=/dev/nvme0n1
