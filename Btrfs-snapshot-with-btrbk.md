@@ -171,7 +171,7 @@ SUBSYSTEM=="block", ATTRS{idVendor}=="0951", ACTION=="add", RUN+="/usr/local/bin
 EOF
 ```
 
-> If you never create a `udev` rule before, you can start by [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
+If you never create a `udev` rule before, you can start by [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
 
 > [!NOTE]
 > `0951` is Kingston vendor ID
@@ -190,9 +190,10 @@ mount $DEVICE /mnt/btr_backup -t btrfs -o rw,subvolid=5
 # Create incremental backup to usb
 exec /usr/bin/btrbk -c /etc/btrbk/btrbk-usb.conf -q run
 EOF
+chmod +x /usr/local/bin/btrbk-create-incremental-backup-to-usb
 ```
 
-Lastly, create a dependency script called `get-kingston-usb-node`. This script will return `/dev/sdX` when I plug in the *Kingston USB drive* that I use to store the backup.
+Lastly, create a dependencies script named `get-kingston-usb-node`. This script will return `/dev/sdX` when I plug in the *Kingston USB drive* that I use to store the backup.
 
 ```sh
 cat << EOF > /usr/local/bin/get-kingston-usb-node
@@ -211,6 +212,7 @@ echo "/dev/${DEVICE_NAME}1"
 # Exit with the status of the last executed command (optional, but good practice)
 exit $?
 EOF
+chmod +x /usr/local/bin/get-kingston-usb-node
 ```
 
 Restart `udev` and test rule by:
@@ -267,9 +269,10 @@ ls /mnt/btr_pool/btrbk_snapshots/
 @.20250929T0900    @.20250929T1100    @.20250929T1300    @.20250929T1400    @.20250929T1441    @.20250929T1445_1  @.20250929T1447    @.20250929T1454_1  @.20250929T2035    @.20250929T2100
 ```
 
+> [!IMPORTANT]
 > This **incremental** process may take time, depending on the number of your snapshots. You should wait until the last snapshot is received, which you can notice when the name of the last snapshot in the backup directory is the same as the one in the local snapshot directory.
 
-> Notice that my backup (`/mnt/btr_backup/x509fa`) has more snapshots than the local snapshots because my local snapshots are cleaned according to the configuration in `/etc/btrbk/btrbk.conf`.
+Notice that my backup (`/mnt/btr_backup/x509fa`) has more snapshots than the local snapshots because my local snapshots are cleaned according to the configuration in `/etc/btrbk/btrbk.conf`.
 
 ---
 
