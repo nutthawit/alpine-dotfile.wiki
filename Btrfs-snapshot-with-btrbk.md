@@ -132,7 +132,7 @@ mkfs.btrfs -f -L btr_backup -n 32k ${USB}
 
 > The `-L` option is just a label, which you are free to change.
 
-Prepare directory for store snapshots
+Prepare directory for store snapshots. We will use `/mnt/btr_backup` as the path to mount the thumb drive when it is plugged in.
 
 ```sh
 BACKUP=/mnt/btr_backup
@@ -142,8 +142,6 @@ mount ${USB} ${BACKUP} -t btrfs -o rw,subvolid=5
 mkdir "${BACKUP}/x509fa"
 mkdir "${BACKUP}/lat3430"
 ```
-
-> We will use `/mnt/btr_backup` as the path to mount the thumb drive when it is plugged in.
 
 > I created two separate directories inside the thumb drive to separate the backups for my Asus and Dell laptops.
 
@@ -173,7 +171,10 @@ SUBSYSTEM=="block", ATTRS{idVendor}=="0951", ACTION=="add", RUN+="/usr/local/bin
 EOF
 ```
 
-> If you never create a `udev` rule before, you can start with [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
+> If you never create a `udev` rule before, you can start by [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
+
+> [!NOTE]
+> `0951` is Kingston vendor ID
 
 Create a script that called by `udev` rule
 
