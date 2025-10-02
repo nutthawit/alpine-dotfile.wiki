@@ -16,7 +16,8 @@ echo "${ROOT} ${BTR_POOL} btrfs subvolid=5,noatime 0 0" | tee -a /etc/fstab
 mount
 ```
 
-> 💡 subvolid=5 is known as the fs_tree. The fs_tree is automatically created when you create a Btrfs filesystem using `mkfs.btrfs`
+> [!NOTE]
+> subvolid=5 is known as the fs_tree. The fs_tree is automatically created when you create a Btrfs filesystem using `mkfs.btrfs`
 
 As of now, my subvolume scheme is the following:
 
