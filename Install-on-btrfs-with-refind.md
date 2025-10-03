@@ -25,6 +25,8 @@ wget -O answerfile https://raw.githubusercontent.com/nutthawit/alpine-dotfile/re
 setup-alpine -f answerfile
 ```
 
+---
+
 Partitioning
 
 Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. Here is a partitioning scheme:
