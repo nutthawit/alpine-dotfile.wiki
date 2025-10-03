@@ -1,7 +1,7 @@
-Install sway + dependencies
+Install sway
 
 ```sh
-setup-desktop sway
+apk add font-dejavu foot grim i3status sway swayidle swaylockd util-linux-login wl-clipboard wmenu
 ```
 
 Because we not using *Authentication agents* like `xfce-polkit`, `mate-polkit`, `polkit-gnome` or `polkit-kde-agent`, I will remove the `polkit-elogind` package
