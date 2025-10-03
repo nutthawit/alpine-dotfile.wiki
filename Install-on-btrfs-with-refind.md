@@ -98,9 +98,13 @@ ESP=/dev/nvme0n1p1
 ESP_MOUNT=/boot
 ```
 
-> [List of available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
+Here is a list of available environment variables for `setup-disk`](https://wiki.alpinelinux.org/wiki/Alpine_setup_scripts#setup-disk)
 
-As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository.
+As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. You need to enable the *testing* repository by edit file `/etc/apk/repositories` and I also recoment you to upgrade to *edge* release if you want to install desktop environment after
+
+As of now, [refind](https://pkgs.alpinelinux.org/packages?name=refind&branch=edge&repo=&arch=x86_64&maintainer=) is available in the [testing](https://wiki.alpinelinux.org/wiki/Repositories#Testing) repository. You need to enable the *testing* repository by editing the file `/etc/apk/repositories`. I also recommend that you upgrade to the *edge* release if you want to install a desktop environment later.
+
+
 
 Upgrade to Edge and enable the testing repo by edit file `/etc/apk/repositories` with below content
 
