@@ -1,3 +1,40 @@
+Alpine Linux uses [Busybox](https://wiki.alpinelinux.org/wiki/Busybox) Ash shell for its default shell. It is a standard POSIX shell derived from Debian Ash variant.
+
+Setting alias
+
+For non-login shells, Busybox Ash and other POSIX shells do NOT automatically read a startup file like ~/.ashrc. To ensure that both login and non-login shells work consistently, use ENV environment variable in ~/.profile to refer ~/.ashrc file.
+
+Edit file `~/.profile`
+
+```sh
+export ENV="$HOME/.ashrc" 
+```
+
+Edit file `~/.ashrc`
+
+```sh
+alias ss=doas
+alias sudo=doas
+```
+
+Make capslock to be additional esc key
+
+```sh
+apk add kdb
+
+echo 'keycode 58 = Escape' | sudo tee /etc/kbd/keymap && \
+echo '#!/bin/sh\nloadkeys /etc/kbd/keymap' | sudo tee /etc/local.d/keymap.start && \
+sudo chmod +x /etc/local.d/keymap.start && \
+sudo rc-update add local default && \
+sudo loadkeys /etc/kbd/keymap
+```
+
+Install man-doc
+
+```sh
+apk add mandoc mandoc-apropos
+```
+
 Install sway
 
 ```sh
