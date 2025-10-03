@@ -139,7 +139,7 @@ p mkpart p 0G 100%
 mkfs.btrfs -f -L btr_backup -n 32k ${USB}
 ```
 
-> The `-L` option is just a label, which you are free to change.
+The `-L` option is just a label, which you are free to change.
 
 Prepare directory for store snapshots. We will use `/mnt/btr_backup` as the path to mount the thumb drive when it is plugged in.
 
@@ -152,6 +152,7 @@ mkdir "${BACKUP}/x509fa"
 mkdir "${BACKUP}/lat3430"
 ```
 
+> [!NOTE]
 > I created two separate directories inside the thumb drive to separate the backups for my Asus and Dell laptops.
 
 Create btrbk configure file that `target` to usb
