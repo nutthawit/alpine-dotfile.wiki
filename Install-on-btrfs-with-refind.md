@@ -38,7 +38,7 @@ DISK=/dev/nvme0n1
 ROOT=/dev/nvme0n1p2
 ESP=/dev/nvme0n1p1
 
-apk add btrfs-progs parted
+apk add btrfs-progs btrfs-progs-doc parted
 
 alias p="parted -sa optimal ${DISK}"
 p mklabel gpt
