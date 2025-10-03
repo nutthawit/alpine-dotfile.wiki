@@ -103,7 +103,7 @@ touch /etc/periodic/30min/btrbk && chmod +x /etc/periodic/30min/btrbk
 vi /etc/periodic/30min/btrbk
 ```
 
-Add following content to `/etc/periodic/hourly/btrbk`:
+Add following content to `/etc/periodic/30min/btrbk`:
 
 ```sh
 #!/bin/sh
