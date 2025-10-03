@@ -4,7 +4,7 @@ First you need a network connection
 setup-interfaces
 ```
 
-> If your **interface** can't automatically get a DHCP address, try to restart the `networking` service by running: `rc-service networking restart`
+If your **interface** can't automatically get a DHCP address, try to restart the `networking` service by running: `rc-service networking restart`
 
 Then start sshd server and set root password
 
@@ -13,9 +13,10 @@ setup-sshd
 passwd
 ```
 
+> [!IMPORTANT]
 > Make sure you select `openssh` because it's pre-installed on the LiveCD. If you select `dropbear`, you'll need a network connection to install it, but your repositories won't be set up yet, meaning you can't install anything from the internet.
 
-> When prompt ask about: `Allow root ssh login? ('?' for help) [prohibit-password]` answer ***Yes***
+When prompt ask about: `Allow root ssh login? ('?' for help) [prohibit-password]` answer ***Yes***
 
 Quick setup basic configuration with *answer file*
 
@@ -51,7 +52,7 @@ mkfs.btrfs -f -L ALPINE -n 32k ${ROOT}
 
 > [Ref: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt)
 
-> [For more info about option `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
+[For more info about option `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
 
 Create btrfs subvolume
 
@@ -66,6 +67,7 @@ chattr +C ${CHROOT}/var
 umount ${CHROOT}
 ```
 
+> [!TIP]
 > [The reason behind why we separate @, /home, /var](https://sysguides.com/install-fedora-42-with-snapshot-and-rollback-support#1-partitions-and-subvolumes-layout)
 
 > The command `chattr +C ${CHROOT}/var` disables copy-on-write for the `/var` directory to improve the performance of any databases and VM images stored within it. [readmore](https://rootco.de/2018-01-19-opensuse-btrfs-subvolumes/)
