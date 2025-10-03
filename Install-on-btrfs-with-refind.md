@@ -72,7 +72,7 @@ umount ${CHROOT}
 > [!TIP]
 > [The reason behind why we separate @, /home, /var](https://sysguides.com/install-fedora-42-with-snapshot-and-rollback-support#1-partitions-and-subvolumes-layout)
 
-> The command `chattr +C ${CHROOT}/var` disables copy-on-write for the `/var` directory to improve the performance of any databases and VM images stored within it. [readmore](https://rootco.de/2018-01-19-opensuse-btrfs-subvolumes/)
+The command `chattr +C ${CHROOT}/var` disables copy-on-write for the `/var` directory to improve the performance of any databases and VM images stored within it. [Read more](https://rootco.de/2018-01-19-opensuse-btrfs-subvolumes/)
 
 Install the base system
 
