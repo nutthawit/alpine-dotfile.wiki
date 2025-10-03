@@ -302,6 +302,29 @@ Notice that my backup (`/mnt/btr_backup/x509fa`) has more snapshots than the loc
 
 ---
 
+Backup both local and USB while USB is plugged
+
+Currently, when you plug in the USB drive, udev executes only once. This means that snapshots are taken to both local storage and the USB drive only one time when the drive is plugged in. If you wish to take snapshots to both local storage and the USB drive repeatedly while the USB is connected, you need to update the btrbk cron job (`/etc/periodic/30min/btrbk`) like this:
+
+```sh
+#!/bin/sh
+
+# If /mnt/btr_backup is mounted do backup to local and usb
+if mountpoint -q /mnt/btr_backup; then
+    exec /usr/bin/btrbk -c /etc/btrbk/btrbk-usb.conf -q run
+else
+    exec /usr/bin/btrbk -q run
+fi
+```
+
+Restart crond
+
+```sh
+rc-service crond restart
+```
+
+---
+
 **Restore backup**
 
 Btrbk does not provide any mechanism to restore your backups, this has to be done manually. In the instructions below, we assume that you have a btrfs volume mounted at `/mnt/btr_pool`, and the subvolume you want to restore is at `/mnt/btr_pool/@`.
