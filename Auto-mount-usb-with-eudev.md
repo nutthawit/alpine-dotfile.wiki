@@ -1,5 +1,11 @@
 In this tutorial, we will configure `eudev` to automatically mount the USB drive to `/mnt/btr_backup` whenever it is plugged in.
 
+Install eudev
+
+```sh
+apk add eudev eudev-doc
+```
+
 **Start by write the simple script for `udev` that triggers a custom event**
 
 > `udev` stands for **Userspace Device Management**. `udev` is now integrated into `systemd`, while `eudev` is a fork of `udev` created primarily to decouple it from `systemd`.
