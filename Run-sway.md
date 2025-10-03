@@ -71,7 +71,7 @@ adduser $YOUR_USER seat
 Create a wrapper script to run Sway.
 
 ```sh
-cat << 'EOF' > /usr/local/bin/run-sway
+cat << 'EOF' | sudo tee /usr/local/bin/run-sway > /dev/null
 #!/bin/sh
 # Session
 export XDG_SESSION_TYPE=wayland
@@ -88,7 +88,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 # Launch Sway with a D-Bus server
 dbus-run-session -- sway "$@"
 EOF
-chmod +x /usr/local/bin/run-sway
+sudo chmod +x /usr/local/bin/run-sway
 ```
 
 Read more [Using_a_Wrapper_Script_to_Launch_Sway](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
