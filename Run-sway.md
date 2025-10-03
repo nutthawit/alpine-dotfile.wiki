@@ -119,6 +119,9 @@ fi
 EOF
 ```
 
+> [!TIP]
+> If you encounter a problem use `sway -d 2> ~/sway.log` to view log
+
 Reboot a linux machine
 
 When your machine is back online, login with your *normal user*. Sway should run immediately
