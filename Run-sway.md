@@ -54,7 +54,7 @@ setup-devd udev
 Install sway
 
 ```sh
-apk add font-dejavu foot grim i3status sway swayidle swaylockd util-linux-login wl-clipboard wmenu
+apk add font-dejavu foot grim i3status sway swaybg swayidle swaylock swaylockd wl-clipboard wmenu
 ```
 
 Install `seatd`
