@@ -99,7 +99,8 @@ Create a `.start` file to create the `XDG_RUNTIME_DIR` directory at system start
 YOUR_GROUP="tie"
 XDG_RUNTIME_DIR=/run/user/`id -u $YOUR_USER`
 
-cat << EOF > /etc/local.d/create-xdg-runtime-dir.start
+cat << EOF | sudo tee /etc/local.d/create-xdg-runtime-dir.start > /dev/null
+
 #!/bin/sh -eu
 
 # Delete existing directory, create a new one and set permissions
@@ -108,8 +109,8 @@ mkdir -p $XDG_RUNTIME_DIR
 chown $YOUR_USER:$YOUR_GROUP $XDG_RUNTIME_DIR
 chmod 700 $XDG_RUNTIME_DIR
 EOF
-chmod +x /etc/local.d/create-xdg-runtime-dir.start
-rc-update add local default
+sudo chmod +x /etc/local.d/create-xdg-runtime-dir.start
+sudo rc-update add local default
 ```
 
 > Read more on [https://wiki.gentoo.org/wiki//etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
@@ -121,7 +122,7 @@ cat << 'EOF' >> ~/.profile
 
 # Autostart sway when login tty 1
 if [ "$(tty)" = "/dev/tty1" ]; then
-     run-sway
+     run-sway -d 2> ~/sway.log
 fi
 EOF
 ```
