@@ -88,6 +88,13 @@ Start a dry run (-n, --dry-run):
 btrbk run -n
 ```
 
+If you see output like the one below, it means it is working correctly.
+
+```sh
+/mnt/btr_pool/@
++++ /mnt/btr_pool/btrbk_snapshots/@.20251003T0753
+```
+
 If it works as expected, configure a busybox `crond` to run `btrbk` hourly:
 
 ```sh
