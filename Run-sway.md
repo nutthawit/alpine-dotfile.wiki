@@ -13,9 +13,14 @@ export ENV="$HOME/.ashrc"
 2. Now aliases can be added in the startup file `~/.ashrc` as follows: 
 
 ```sh
-alias do=doas
 alias sudo=doas
 alias ss=doas
+```
+
+3. Activate new alias by:
+
+```sh
+source ~/.ashrc
 ```
 
 Make capslock to be additional esc key
