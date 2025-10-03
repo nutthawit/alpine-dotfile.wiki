@@ -64,13 +64,13 @@ adduser $YOUR_USER seat
 Create a wrapper script to run Sway.
 
 ```sh
-cat << EOF > /usr/local/bin/run-sway
+cat << 'EOF' > /usr/local/bin/run-sway
 #!/bin/sh
 # Session
 export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=sway
 export XDG_CURRENT_DESKTOP=sway
-export XDG_RUNTIME_DIR=/run/user/`id -u $YOUR_USER`
+export XDG_RUNTIME_DIR=/run/user/"$(id -u $USER)"
 
 # Wayland stuff
 export MOZ_ENABLE_WAYLAND=1
@@ -79,7 +79,7 @@ export SDL_VIDEODRIVER=wayland
 export _JAVA_AWT_WM_NONREPARENTING=1
 
 # Launch Sway with a D-Bus server
-exec dbus-run-session sway "$@"
+dbus-run-session -- sway "$@"
 EOF
 chmod +x /usr/local/bin/run-sway
 ```
@@ -105,12 +105,12 @@ chmod +x /etc/local.d/create-xdg-runtime-dir.start
 rc-update add local default
 ```
 
-> Read more about [/etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
+> Read more on [https://wiki.gentoo.org/wiki//etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
 
 Auto start sway when login tty 1
 
 ```sh
-cat << EOF >> ~/.profile
+cat << 'EOF' >> ~/.profile
 
 # Autostart sway when login tty 1
 if [ "$(tty)" = "/dev/tty1" ]; then
