@@ -42,7 +42,7 @@ Case: **Non login shell** -> From the bash man page:
 > [!TIP]
 > it's possible that the terminal will give you a non-login interactive shell. Terminals are a blurry area (since you log in into the GUI), many of them offer to configure whether to open a login shell or not. Also commands have that distinction too (`su -` gives you a login shell while plain `su` doesn't, `sudo -i` gives you a login shell while `sudo -s` gives you a non-interactive login shell.) In general, best you can do is ignore that difference, have your `.profile` source `.bashrc` (which is usually done by the distro) and configure everything in `.bashrc` 
 
-Read more on [stackoverflow](https://unix.stackexchange.com/a/439069)
+Read more on [https://unix.stackexchange.com](https://unix.stackexchange.com/a/439069)
 
 Make capslock to be additional esc key
 
