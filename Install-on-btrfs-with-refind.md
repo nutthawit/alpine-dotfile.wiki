@@ -162,6 +162,8 @@ apk add efibootmgr
 efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/BOOT/bootx64.efi --label "rEFInd Boot Manager" --unicode
 ```
 
+After reboot a machine you should see refind boot menu with Alpine Linux logo.
+
 ---
 
 This article was inspired by ***[Install Alpine on a btrfs filesystem with refind as boot manager](https://wiki.alpinelinux.org/wiki/Install_Alpine_on_a_btrfs_filesystem_with_refind_as_boot_manager)***
