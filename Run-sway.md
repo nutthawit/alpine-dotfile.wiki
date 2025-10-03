@@ -26,8 +26,9 @@ source ~/.ashrc
 Make capslock to be additional esc key
 
 ```sh
-apk add kbd
+sudo apk add kbd
 
+sudo mkdir /etc/kbd
 echo 'keycode 58 = Escape' | sudo tee /etc/kbd/keymap && \
 echo '#!/bin/sh\nloadkeys /etc/kbd/keymap' | sudo tee /etc/local.d/keymap.start && \
 sudo chmod +x /etc/local.d/keymap.start && \
