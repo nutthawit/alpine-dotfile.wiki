@@ -153,7 +153,7 @@ EOF
 > [!WARNING]
 > Warning: loader and initrd paths are relative to the root of volume. If /boot is a separate partition (e.g. the ESP), the paths would be /vmlinuz-linux and /initramfs-linux.img, respectively.
 
-For more detail took at [https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas](https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas)
+For more detail look at [https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas](https://wiki.archlinux.org/title/REFInd#For_manual_boot_stanzas)
 
 ***Exit chroot*** and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM
 
