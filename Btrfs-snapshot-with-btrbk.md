@@ -110,11 +110,25 @@ Add following content to `/etc/periodic/30min/btrbk`:
 exec /usr/bin/btrbk -q run
 ```
 
+Add 30min entry to `/etc/crontabs/root`:
+
+```sh
+# do daily/weekly/monthly maintenance
+# min   hour    day     month   weekday command
+*/15    *       *       *       *       run-parts /etc/periodic/15min
+*/30    *       *       *       *       run-parts /etc/periodic/30min
+0       *       *       *       *       run-parts /etc/periodic/hourly
+0       2       *       *       *       run-parts /etc/periodic/daily
+0       3       *       *       6       run-parts /etc/periodic/weekly
+0       5       1       *       *       run-parts /etc/periodic/monthly
+```
+
 Start `crond` service
 
 ```sh
 rc-service crond start
 rc-update add crond
+rc-service crond restart
 ```
 
 Snapshots will now be created every 30 min. All snapshots are preserved for at least 8 hours (`snapshot_preserve_min`), whether they are created by the cron job or manually by calling `sudo btrbk run` on the command line. Additionally, 16 hourly snapshots are preserved (`snapshot_preserve`).
@@ -171,7 +185,7 @@ target /mnt/btr_backup/x509fa
 EOF
 ```
 
-> `target` is directory where the backup subvolumes are to be created. read more on `man 5 btrbk.conf`
+`target` is directory where the backup subvolumes are to be created. read more on `man 5 btrbk.conf`
 
 Install eudev
 
