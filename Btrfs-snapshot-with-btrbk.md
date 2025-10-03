@@ -13,6 +13,8 @@ ROOT=/dev/nvme0n1p2
 BTR_POOL=/mnt/btr_pool
 
 echo "${ROOT} ${BTR_POOL} btrfs subvolid=5,noatime 0 0" | tee -a /etc/fstab
+mkdir ${BTR_POOL}
+mount -a
 mount
 ```
 
