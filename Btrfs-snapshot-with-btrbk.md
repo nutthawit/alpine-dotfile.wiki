@@ -80,7 +80,7 @@ subvolume /mnt/btr_pool/@
 > [!CAUTION]
 > The ***compat busybox*** is required, to tell `btrbk` use `readlink` from `busybox` instead of `coreutils`. [Read more](https://wiki.alpinelinux.org/wiki/Btrfs#Btrbk)
 
-> `snapshot_dir` is directory in which the btrfs snapshots are created. For more options that `btrbk.conf` support look at [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
+`snapshot_dir` is directory in which the btrfs snapshots are created. For more options that `btrbk.conf` support look at [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
 
 Start a dry run (-n, --dry-run):
 
