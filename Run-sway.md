@@ -1,23 +1,6 @@
-Alpine Linux uses [Busybox](https://wiki.alpinelinux.org/wiki/Busybox) Ash shell for its default shell. It is a standard POSIX shell derived from Debian Ash variant.
+By default Alpine Linux uses [Busybox](https://wiki.alpinelinux.org/wiki/Busybox) Ash shell for its default shell. It is a standard POSIX shell derived from Debian Ash variant.
 
-Setting alias
-
-For non-login shells, Busybox Ash and other POSIX shells do NOT automatically read a startup file like ~/.ashrc. To ensure that both login and non-login shells work consistently, use ENV environment variable in ~/.profile to refer ~/.ashrc file.
-
-Edit file `~/.profile`
-
-```sh
-export ENV="$HOME/.ashrc" 
-```
-
-Edit file `~/.ashrc`
-
-```sh
-alias ss=doas
-alias sudo=doas
-```
-
-I will use `bash` shell for smooth integration in future
+But I will use `bash` shell for smooth integration in future
 
 ```sh
 doas apk add bash bash-completion
