@@ -42,7 +42,7 @@ cat << EOF > /usr/local/bin/run-sway
 export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=sway
 export XDG_CURRENT_DESKTOP=sway
-export XDG_RUNTIME_DIR=/run/user/`id -u`
+export XDG_RUNTIME_DIR=/run/user/`id -u $YOUR_USER`
 
 # Wayland stuff
 export MOZ_ENABLE_WAYLAND=1
