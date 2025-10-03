@@ -28,6 +28,7 @@ For who want to use other shell [Read more](https://wiki.alpinelinux.org/wiki/Sh
 Typically, most users will encounter a **login shell** only if either:
 * they logged in from a tty, not through a GUI
 * they logged in remotely, such as through ssh.
+
 If the shell was started any other way, such as through GNOME’s gnome-terminal or KDE’s konsole or event foot or alacritty, then it is typically **not a login shell** [Read more](https://medium.com/@rajsek/zsh-bash-startup-files-loading-order-bashrc-zshrc-etc-e30045652f2e)
 
 Case: **Login shell** -> From the bash man page:
