@@ -39,13 +39,13 @@ sudo loadkeys /etc/kbd/keymap
 Install man-doc
 
 ```sh
-apk add mandoc mandoc-apropos
+sudo apk add mandoc mandoc-apropos
 ```
 
 Setup `eudev` as device manager
 
 ```sh
-setup-devd udev
+sudo setup-devd udev
 ```
 
 > [!WARNING]
