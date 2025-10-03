@@ -131,7 +131,7 @@ wget -O "Alpine_Linux_Logo.png" "https://upload.wikimedia.org/wikipedia/commons/
 mv Alpine_Linux_Logo.png "${ESP_MOUNT}/EFI/BOOT/icons/"
 ```
 
-> [For more detail look at **REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
+For more detail look at [**REFInd#Manual_installation** on wiki.archlinux.org](https://wiki.archlinux.org/title/REFInd#Manual_installation)
 
 Append boot entry to `"${ESP_MOUNT}/EFI/BOOT/refind.conf`
 
