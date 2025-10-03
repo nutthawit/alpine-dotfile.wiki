@@ -7,5 +7,6 @@ Table of contents:
 1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-on-btrfs-with-refind)
 2. [Btrfs snapshot with `btrbk`](https://github.com/nutthawit/alpine-dotfile/wiki/Btrfs-snapshot-with-btrbk)
 3. [Automatically mount USB drive with `udev` rules](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
-4. [Running Sway Window Manager](https://github.com/nutthawit/alpine-dotfile/wiki/Run-sway)
-5. [Install Graphic drivers](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
+4. [Install Graphic drivers](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
+5. [Setup desktop](https://github.com/nutthawit/alpine-dotfile/wiki/Run-sway)
+
