@@ -41,7 +41,7 @@ Setup `eudev` as device manager
 setup-devd udev
 ```
 
-> ![WARNING]
+> [!WARNING]
 > If you forget this step, you can also start Sway by using `WLR_LIBINPUT_NO_DEVICES=1 sway -d 2> sway.log`. However, after Sway starts, you will not be able to use your keyboard and mouse.
 
 Install sway
