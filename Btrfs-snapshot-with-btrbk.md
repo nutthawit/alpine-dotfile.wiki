@@ -192,43 +192,36 @@ If you never create a `udev` rule before, you can start by [this article](https:
 > [!NOTE]
 > `0951` is Kingston vendor ID
 
-Create a script that called by `udev` rule
-
-```sh
-cat << EOF > /usr/local/bin/btrbk-create-incremental-backup-to-usb
-#!/bin/ash
-
-DEVICE=$(/usr/local/bin/get-kingston-usb-node)
-
-# Mount Kingston usb to backup path
-mount $DEVICE /mnt/btr_backup -t btrfs -o rw,subvolid=5
-
-# Create incremental backup to usb
-exec /usr/bin/btrbk -c /etc/btrbk/btrbk-usb.conf -q run
-EOF
-chmod +x /usr/local/bin/btrbk-create-incremental-backup-to-usb
-```
-
-Lastly, create a dependencies script named `get-kingston-usb-node`. This script will return `/dev/sdX` when I plug in the *Kingston USB drive* that I use to store the backup.
+Create a dependencies script named `get-kingston-usb-node`. This script will return `/dev/sdXY` when I plug in the *Kingston USB drive* that I use to store the backup.
 
 ```sh
 cat << EOF > /usr/local/bin/get-kingston-usb-node
 #!/bin/ash
 
-# This should be return: `sdX`
-KINGSTON_SDA_CMD="ls -l /dev/disk/by-id/ | grep Kingston | grep -w '\.\./\.\./sda' | awk '{print \$NF}' | sed 's|^../../||'"
+# This should be return: sdXY
+KINGSTON_SDA_CMD=$(ls -l /dev/disk/by-label/ | awk '{print $NF}' | grep sda | sed 's|^../../||')
 
-# Execute the command and capture its output
-# We use backticks (`...`) or $(...) for command substitution
-DEVICE_NAME=$(eval "$KINGSTON_SDA_CMD")
-
-# Because my kingston has only 1 partition we can return full path like this:
-echo "/dev/${DEVICE_NAME}1"
+echo /dev/${KINGSTON_SDA_CMD}
 
 # Exit with the status of the last executed command (optional, but good practice)
 exit $?
 EOF
 chmod +x /usr/local/bin/get-kingston-usb-node
+```
+
+Lastly, create a script that called by `udev` rule
+
+```sh
+cat << EOF > /usr/local/bin/btrbk-create-incremental-backup-to-usb
+#!/bin/ash
+
+# Mount Kingston usb to backup path
+mount $(/usr/local/bin/get-kingston-usb-node) /mnt/btr_backup -t btrfs -o rw,subvolid=5
+
+# Create incremental backup to usb
+exec /usr/bin/btrbk -c /etc/btrbk/btrbk-usb.conf -q run
+EOF
+chmod +x /usr/local/bin/btrbk-create-incremental-backup-to-usb
 ```
 
 Restart `udev` and test rule by:
