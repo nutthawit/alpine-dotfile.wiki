@@ -155,12 +155,6 @@ mkdir "${BACKUP}/lat3430"
 > [!NOTE]
 > I created two separate directories inside the thumb drive to separate the backups for my Asus and Dell laptops.
 
-Install eudev
-
-```sh
-apk add eudev eudev-doc
-```
-
 Create btrbk configure file that `target` to usb
 
 ```sh
@@ -178,6 +172,12 @@ EOF
 ```
 
 > `target` is directory where the backup subvolumes are to be created. read more on `man 5 btrbk.conf`
+
+Install eudev
+
+```sh
+apk add eudev eudev-doc
+```
 
 Create `udev` rule
 
