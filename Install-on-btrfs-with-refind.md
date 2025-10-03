@@ -22,6 +22,14 @@ Quick setup basic configuration with *answer file*
 
 ```sh
 wget -O answerfile https://raw.githubusercontent.com/nutthawit/alpine-dotfile/refs/heads/main/answerfile
+```
+
+> [!WARNING]
+> Change content inside *answerfile* before apply
+
+Apply the answerfile
+
+```sh
 setup-alpine -f answerfile
 ```
 
