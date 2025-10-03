@@ -29,7 +29,9 @@ setup-alpine -f answerfile
 
 Partitioning
 
-Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. Here is a partitioning scheme:
+Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. [Read more](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt) 
+
+Here is a partitioning scheme:
 
 | Num | Start | End | Mount | Flags |
 |-----|-------|-----|-------|-------|
@@ -52,9 +54,7 @@ mkfs.vfat -F32 ${ESP}
 mkfs.btrfs -f -L ALPINE -n 32k ${ROOT}
 ```
 
-> [Ref: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt)
-
-[For more info about option `mkfs.btrfs -n 32k`](https://wiki.archlinux.org/title/Btrfs#File_system_creation)
+For more information about the `mkfs.btrfs -n 32k` option, see [the documentation](https://wiki.archlinux.org/title/Btrfs#File_system_creation).
 
 Create btrfs subvolume
 
