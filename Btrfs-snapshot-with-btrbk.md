@@ -134,7 +134,7 @@ rc-service crond restart
 Snapshots will now be created every 30 min. All snapshots are preserved for at least 8 hours (`snapshot_preserve_min`), whether they are created by the cron job or manually by calling `sudo btrbk run` on the command line. Additionally, 16 hourly snapshots are preserved (`snapshot_preserve`).
 
 > [!TIP]
-> If you want to start snapshot immediately run: `btrbk snapshot @` [Read more](https://github.com/digint/btrbk/blob/master/doc/btrbk.1.asciidoc)
+> If you want to start root_fs snapshot immediately run: `btrbk snapshot @` [Read more](https://github.com/digint/btrbk/blob/master/doc/btrbk.1.asciidoc)
 
 You can read more on [https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine](https://github.com/digint/btrbk?tab=readme-ov-file#example-local-regular-snapshots-time-machine)
 
