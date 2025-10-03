@@ -354,3 +354,9 @@ btrfs subvolume snapshot /mnt/btr_pool/@.20250928T2345 /mnt/btr_pool/@
 ```
 
 Reboot a machine
+
+---
+
+TODO
+
+1. When USB is plugged, create dialog with 2 options, 1 for snapshot immediately with take name as argument, 2 select local snapshot that you want to send to usb
