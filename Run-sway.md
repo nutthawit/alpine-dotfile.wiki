@@ -54,7 +54,7 @@ sudo setup-devd udev
 Install sway
 
 ```sh
-apk add font-dejavu foot grim i3status sway swaybg swayidle swaylock swaylockd wl-clipboard wmenu
+sudo apk add font-dejavu foot grim i3status sway swaybg swayidle swaylock swaylockd wl-clipboard wmenu
 ```
 
 Install `seatd`
@@ -62,10 +62,10 @@ Install `seatd`
 ```sh
 YOUR_USER="tie"
 
-apk add seatd dbus
-rc-update add seatd
-rc-service seatd start
-adduser $YOUR_USER seat
+sudo apk add seatd dbus
+sudo rc-update add seatd
+sudo rc-service seatd start
+sudo adduser $YOUR_USER seat
 ```
 
 Create a wrapper script to run Sway.
