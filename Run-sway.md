@@ -27,14 +27,13 @@ Case: **Non login shell** -> From the bash man page:
 
 Read more on [https://unix.stackexchange.com](https://unix.stackexchange.com/a/439069)
 
-Change default shell
-
-Edit `/etc/passwd` manually using an editor of your choice. An example line for a user named `tie` is:
+Change default shell by edit `/etc/passwd` manually using an editor of your choice. An example line for a user named `tie` is:
 
 ```sh
 user:x:1000:1000:tie:/home/user:/bin/bash
 ```
 
+Logout and login again
 
 Make capslock to be additional esc key
 
