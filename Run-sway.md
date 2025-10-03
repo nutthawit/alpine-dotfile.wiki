@@ -50,33 +50,15 @@ Install sway
 apk add font-dejavu foot grim i3status sway swayidle swaylockd util-linux-login wl-clipboard wmenu
 ```
 
-Because we not using *Authentication agents* like `xfce-polkit`, `mate-polkit`, `polkit-gnome` or `polkit-kde-agent`, I will remove the `polkit-elogind` package
-
-```sh
-rc-update del polkit
-rc-service polkit stop
-apk del polkit-elogind
-```
-
-And we will switch from the more complex `elogind` to `seatd`.
+Install `seatd`
 
 ```sh
 YOUR_USER="tie"
-
-rc-update del elogind
-rc-service elogind stop
-apk del elogind
 
 apk add seatd dbus
 rc-update add seatd
 rc-service seatd start
 adduser $YOUR_USER seat
-```
-
-We also remove Xwayland
-
-```sh
-apk del xwayland
 ```
 
 Create a wrapper script to run Sway.
@@ -102,9 +84,9 @@ EOF
 chmod +x /usr/local/bin/run-sway
 ```
 
-> Reference: [Using_a_Wrapper_Script_to_Launch_Sway](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
+Read more [Using_a_Wrapper_Script_to_Launch_Sway](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
 
-Create a `.start` file to prepare the `XDG_RUNTIME_DIR` directory.
+Create a `.start` file to create the `XDG_RUNTIME_DIR` directory at system startup.
 
 ```sh
 YOUR_GROUP="tie"
@@ -124,6 +106,18 @@ rc-update add local default
 ```
 
 > Read more about [/etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
+
+Auto start sway when login tty 1
+
+```sh
+cat << EOF >> ~/.profile
+
+# Autostart sway when login tty 1
+if [ "$(tty)" = "/dev/tty1" ]; then
+     run-sway
+fi
+EOF
+```
 
 Reboot a linux machine
 
