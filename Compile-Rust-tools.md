@@ -15,9 +15,12 @@ echo $PATH
 Install C complier and set Rust compile flags
 
 ```sh
-ss apk add xxxxx
+ss apk add build-base
 stow -v cargo
 ```
+
+> [!NOTE]
+> To use `build-next-overlay` after installing it, you must call `stow -v --overwrite=.cargo/config.toml cargo-build-next`
 
 Build Helix
 
