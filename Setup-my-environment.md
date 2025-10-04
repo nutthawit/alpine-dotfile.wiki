@@ -45,6 +45,6 @@ source ~/.ashrc
 
 # Verify
 echo $PATH
-
+# >>>
 /home/tie/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
