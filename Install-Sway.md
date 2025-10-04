@@ -144,7 +144,7 @@ doas fc-cache -fv
 Install required software
 
 ```sh
-apk add btop curl git lazygit stow
+doas apk add btop curl git lazygit stow
 ```
 
 Clone dotfile repository
