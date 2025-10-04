@@ -58,6 +58,12 @@ Apply Helix configurations
 stow -v helix
 ```
 
+Make `doas` can using `hx`
+
+```sh
+doas ln -sf /home/tie/.cargo/bin/hx /usr/local/bin/hx
+```
+
 ---
 
 Impala is TUI for managing wifi. It's required `iwd`
@@ -112,3 +118,24 @@ git clone https://github.com/pythops/impala ~/impala
 cd ~/impala
 cargo install --path ~/impala
 ```
+
+<!-- --- -->
+
+<!-- Build bat -->
+
+<!-- ```sh -->
+<!-- doas apk add oniguruma-dev -->
+<!-- RUSTONIG_SYSTEM_LIBONIG=1 cargo install bat --locked --quiet -->
+<!-- ``` -->
+
+<!-- Make `doas` can use `bat` -->
+
+<!-- ```sh -->
+<!-- doas ln -sf /home/tie/.cargo/bin/bat /usr/local/bin/bat -->
+<!-- ``` -->
+
+<!-- To make `foot` display `bat` output properly [Read more](https://github.com/nutthawit/alpine-dotfile/wiki/Set-foot-font) -->
+
+<!-- --- -->
+
+<!-- Build zoxide -->
