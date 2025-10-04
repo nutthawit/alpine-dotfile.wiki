@@ -34,8 +34,18 @@ mv -v ~/helix/runtime/* ~/.config/helix/runtime/
 # Bringing environment variables, EDITOR, and aliases into scope
 source /etc/ashrc
 
-# Verify
+# Verify 1
 echo $EDITOR
 # Output should be
 hx
+
+# Verify 2
+vi --version
+# Output should print
+helix 25.07.1 (bfcbef10)
+
+# Verify 3
+echo $HELIX_RUNTIME
+# Output should be
+~/.config/helix/runtime
 ```
