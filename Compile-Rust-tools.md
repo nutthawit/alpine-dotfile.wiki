@@ -22,6 +22,8 @@ stow -v cargo
 > [!NOTE]
 > To use `build-next-overlay` after installing it, you must call `stow -v --overwrite=.cargo/config.toml cargo-build-next`
 
+---
+
 Build Helix
 
 ```sh
@@ -48,4 +50,65 @@ helix 25.07.1 (bfcbef10)
 echo $HELIX_RUNTIME
 # Output should be
 ~/.config/helix/runtime
+```
+
+Apply Helix configurations
+
+```sh
+stow -v helix
+```
+
+---
+
+Impala is TUI for managing wifi. It's required `iwd`
+
+Install `iwd`
+
+```sh
+doas apk add iwd openresolv
+```
+
+To have `iwd` do all network management on its own upon connecting to a wi-fi network, requires `openresolve` package
+
+Then edit the configuration file `/etc/iwd/main.conf` as follows:
+
+```sh
+[General]
+EnableNetworkConfiguration=True
+
+[Network]
+NameResolvingService=resolvconf
+```
+
+To test `openresolv` package, issue the command `doas resolveconf -u` to update
+the name server in `/etc/resolv.conf`
+
+iwd can delegate the responsibility dealing with IP address assignment (either static or DHCP)
+to `ifupdown-ng`. To do this edit the `/etc/network/interfaces` file.
+
+```sh
+auto lo
+iface lo inet loopback
+
+auto wlan0
+iface wlan0 inet dhcp
+```
+
+Disable `networking` and `wpa_supplicant` service, and enable `iwd` service
+
+```sh
+doas rc-service del networking boot
+doas rc-service wpa_supplicant stop
+doas rc-service add iwd boot
+doas rc-service iwd start
+```
+
+[Read more on wiki.alpinelinux.org](https://wiki.alpinelinux.org/wiki/Iwd)
+
+Build Impala
+
+```sh
+git clone https://github.com/pythops/impala ~/impala
+cd ~/impala
+cargo install --path ~/impala
 ```
