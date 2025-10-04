@@ -31,9 +31,11 @@ export HELIX_RUNTIME=~/.config/helix/runtime
 cargo install --path ~/helix/helix-term --locked --quiet
 mv -v ~/helix/runtime/* ~/.config/helix/runtime/
 
-# Install Rust LSP
-rustup component add rust-analyzer
-
 # Bringing environment variables, EDITOR, and aliases into scope
 source /etc/ashrc
+
+# Verify
+echo $EDITOR
+# Output should be
+hx
 ```
