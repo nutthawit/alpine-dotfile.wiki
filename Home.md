@@ -9,6 +9,7 @@ Table of contents:
 4. [Install Graphic drivers](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
 5. [Install Sway](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Sway)
 6. [Compile Rust tools: Helix IDE and Impala TUI wifi manager](https://github.com/nutthawit/alpine-dotfile/wiki/Compile-Rust-tools)
+7. [Install sound server](https://github.com/nutthawit/alpine-dotfile/wiki/Install-sound-server)
 
 Appendix:
 
