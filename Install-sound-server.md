@@ -17,3 +17,10 @@ ncpamixer is ncurses mixer for PulseAudio inspired by pavucontrol
 ```sh
 apk add ncpamixer
 ```
+
+```sh
+# Install the Sound Open Firmware files
+sudo apk add sof-firmware
+sudo modprobe snd_hda_intel
+sudo apk add alsa-utils
+```
