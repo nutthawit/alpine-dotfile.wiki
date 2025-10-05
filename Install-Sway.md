@@ -2,15 +2,15 @@ By default Alpine Linux uses [Busybox](https://wiki.alpinelinux.org/wiki/Busybox
 
 Setting alias
 
-For non-login shells, Busybox Ash and other POSIX shells do NOT automatically read a startup file like ~/.ashrc. To ensure that both login and non-login shells work consistently, use ENV environment variable in ~/.profile to refer ~/.ashrc file. 
+For non-login shells, Busybox Ash and other POSIX shells do NOT automatically read a startup file like ~/.ashrc. To ensure that both login and non-login shells work consistently, use ENV environment variable in ~/.profile to refer ~/.ashrc file.
 
-1. Edit the `~/.profile` as follows: 
+1. Edit the `~/.profile` as follows:
 
 ```sh
-export ENV="$HOME/.ashrc" 
+export ENV="$HOME/.ashrc"
 ```
 
-2. Now aliases can be added in the startup file `~/.ashrc` as follows: 
+2. Now aliases can be added in the startup file `~/.ashrc` as follows:
 
 ```sh
 alias sudo=doas
@@ -78,6 +78,7 @@ export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=sway
 export XDG_CURRENT_DESKTOP=sway
 export XDG_RUNTIME_DIR=/run/user/"$(id -u $USER)"
+export XDG_RUNTIME_CONFIG="${HOME}/.config"
 
 # Wayland stuff
 export MOZ_ENABLE_WAYLAND=1
@@ -154,6 +155,8 @@ DF="${HOME}/.dotfile"
 git clone https://github.com/nutthawit/alpine-dotfile.git $DF
 ```
 
+[Install IBMPlexMono font](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
+
 Apply configure for shell, sway, foot and git
 
 ```sh
@@ -179,7 +182,7 @@ doas cp "${DF}/root/.profile" /root/.profile
 
 # Verify
 echo $EDITOR
-# Output should be 
+# Output should be
 vi
 ```
 
