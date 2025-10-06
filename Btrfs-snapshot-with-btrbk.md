@@ -52,6 +52,10 @@ tmpfs   /tmp    tmpfs   nosuid,nodev    0       0
 
 ---
 
+[Prevent accidental actions by saving the startup machine state](https://github.com/nutthawit/alpine-dotfile/wiki/Prevent-accidental-actions-by-saving-the-startup-machine-state)
+
+---
+
 **Local Regular Snapshots (time-machine)**
 
 Let's assume you need regular snapshots of your `/` directory (root fs), which is located in the subvolume named `@` of the volume `/mnt/btr_pool`. The snapshots are to be stored in `btrbk_snapshots` directory.
