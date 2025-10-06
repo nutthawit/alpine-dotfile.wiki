@@ -4,7 +4,7 @@ I will walk you through how to run Alpine as a daily driver with a small footpri
 
 Table of contents:
 
-1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-on-btrfs-with-refind)
+1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Alpine-Linux-on-btrfs-with-refind.md)
 2. [Btrfs snapshot with `btrbk`](https://github.com/nutthawit/alpine-dotfile/wiki/Btrfs-snapshot-with-btrbk)
 3. [Manage Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Manage-Ash-shell-configuration)
 4. [Install Graphic drivers](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
