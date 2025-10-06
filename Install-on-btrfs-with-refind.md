@@ -37,7 +37,7 @@ setup-alpine -f answerfile
 
 Partitioning
 
-Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. [Read more](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt) 
+Under a UEFI setup, you need to use GPT with an ESP partition. It must be FAT32 formatted, and can be used as your boot partition. [Read more](https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html#_uefi_gpt)
 
 Here is a partitioning scheme:
 
@@ -126,10 +126,23 @@ apk update
 
 Read more about *Managing repository* topic [here](https://wiki.alpinelinux.org/wiki/Repositories#Managing_repositories)
 
+> [!TIP]
+> For users who want to make the Caps Lock key function like the Escape key. [Read more](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
+
+The `man` command and [man-pages](https://pkgs.alpinelinux.org/packages?name=man-pages&branch=edge&repo=&arch=x86_64&maintainer=), the system's core manual pages are not installed by default. Since binary packages are thinned out and split, documentation sub-packages in the format packagename-doc are not installed by default.
+
+Install the `man` command:
+
+```sh
+sudo apk add mandoc mandoc-apropos
+```
+
+Once mandoc is installed,add documentation for the package where you need it. For example, say you installed nftables and you now require its man pages: `apk add nftables-doc` [Read more](https://wiki.alpinelinux.org/wiki/Alpine_Linux:FAQ#Why_don't_I_have_man_pages_or_where_is_the_'man'_command?)
+
 Manual install rEFInd
 
 ```sh
-apk add refind@testing
+apk add refind@testing refind-doc@testing
 
 mkdir -p "${ESP_MOUNT}/EFI/BOOT"
 cp /usr/share/refind/refind_x64.efi "${ESP_MOUNT}/EFI/BOOT/bootx64.efi"
@@ -166,7 +179,7 @@ For more detail look at [https://wiki.archlinux.org/title/REFInd#For_manual_boot
 ***Exit chroot*** and use [efibootmgr](https://wiki.archlinux.org/title/Efibootmgr) to create a boot entry in the UEFI NVRAM
 
 ```sh
-apk add efibootmgr
+apk add efibootmgr efibootmgr-doc
 efibootmgr --create --disk ${DISK} --part 1 --loader /EFI/BOOT/bootx64.efi --label "rEFInd Boot Manager" --unicode
 ```
 
