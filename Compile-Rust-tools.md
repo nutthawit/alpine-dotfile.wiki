@@ -58,10 +58,19 @@ Apply Helix configurations
 stow -v helix
 ```
 
-Make `doas` can using `hx`
+Replacing the Default System Editor (`vi`) with Helix (`hx`)
+
+This set of commands reconfigures the system to use the modern Helix editor (`hx`) whenever the user invokes the traditional `vi` command.
 
 ```sh
+# Symlink the original vi to vi-old
+doas ln -sf /bin/busybox /usr/bin/vi-old
+
+# Make hx accessible to the root user
 doas ln -sf /home/tie/.cargo/bin/hx /usr/local/bin/hx
+
+# Allow hx to be used with doas
+doas ln -sf /usr/local/bin/hx /usr/bin/vi
 ```
 
 ---
