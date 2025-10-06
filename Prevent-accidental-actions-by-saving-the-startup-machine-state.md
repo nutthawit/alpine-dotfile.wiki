@@ -129,5 +129,7 @@ EOF
 **See also**
 
 [https://wiki.gentoo.org/wiki//etc/local.d](https://wiki.gentoo.org/wiki//etc/local.d)
+
 [https://digint.ch/btrbk/doc/btrbk.1.html](https://digint.ch/btrbk/doc/btrbk.1.html)
+
 [https://digint.ch/btrbk/doc/btrbk.conf.5.html](https://digint.ch/btrbk/doc/btrbk.conf.5.html)
