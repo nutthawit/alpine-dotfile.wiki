@@ -1,12 +1,15 @@
 Configure the Caps Lock key to function as an additional Escape key.
 
 ```sh
-sudo apk add kbd
+apk add kbd kbd-doc
 
-sudo mkdir /etc/kbd
-echo 'keycode 58 = Escape' | sudo tee /etc/kbd/keymap && \
-echo '#!/bin/sh\nloadkeys /etc/kbd/keymap' | sudo tee /etc/local.d/keymap.start && \
-sudo chmod +x /etc/local.d/keymap.start && \
-sudo rc-update add local default && \
-sudo loadkeys /etc/kbd/keymap
+mkdir /etc/kbd
+echo 'keycode 58 = Escape' | tee /etc/kbd/keymap
+cat << EOF > /etc/local.d/keymap.start
+#!/bin/sh
+loadkeys /etc/kdb/keymap
+EOF
+chmod +x /etc/local.d/keymap.start
+rc-update add local default
+loadkeys /etc/kbd/keymap
 ```
