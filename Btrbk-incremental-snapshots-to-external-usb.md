@@ -70,7 +70,7 @@ SUBSYSTEM=="block", ATTRS{idVendor}=="0951", ACTION=="add", RUN+="/usr/local/bin
 EOF
 ```
 
-If you never create a `udev` rule before, you can start by [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
+If you never create a `udev` rule before, you can start by [this article](https://github.com/nutthawit/alpine-dotfile/wiki/Udev-rule-mount-usb-drive-automatically)
 
 > [!NOTE]
 > `0951` is Kingston vendor ID
