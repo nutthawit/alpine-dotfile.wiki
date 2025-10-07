@@ -10,7 +10,7 @@ Table of contents:
 1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Alpine-Linux-on-btrfs-with-refind.md)
 2. [Btrbk setup](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-setup)
 3. [Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Ash-shell-configuration)
-4. [Graphic drivers install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
+4. [Graphic drivers install](https://github.com/nutthawit/alpine-dotfile/wiki/Graphic-drivers-install)
 5. [Sway install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Sway)
 6. [Helix install]()
 7. [Impala wifi manager install]()
@@ -22,7 +22,7 @@ Table of contents:
 Appendix:
 
 - [Bluetooth setup]()
-- [Btrbk restore]()
+- [Btrbk restore](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-restore)
 - [Btrbk machine started snapshots automatically](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-machine-started-snapshots-automatically)
 - [Btrbk local regular snapshots (time-machine)](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-local-regular-snapshots-time-machine)
 - [Btrbk incremental snapshots to external usb](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-incremental-snapshots-to-external-usb)
