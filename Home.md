@@ -20,10 +20,10 @@ Table of contents:
 Appendix:
 
 - [Bluetooth setup](https://github.com/nutthawit/alpine-dotfile/wiki/Bluetooth-setup)
-- [Btrbk restore](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-restore)
 - [Btrbk machine started snapshots automatically](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-machine-started-snapshots-automatically)
 - [Btrbk local regular snapshots (time-machine)](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-local-regular-snapshots-time-machine)
 - [Btrbk incremental snapshots to external usb](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-incremental-snapshots-to-external-usb)
+- [Btrfs restore](https://github.com/nutthawit/alpine-dotfile/wiki/Btrfs-restore)
 - [Caplock key to be Escape key](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
 - [Compile Rust toolchain](https://github.com/nutthawit/alpine-dotfile/wiki/Compile-Rust-toolchain)
 - [Font adding](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
