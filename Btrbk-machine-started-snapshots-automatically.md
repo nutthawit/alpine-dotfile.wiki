@@ -85,6 +85,7 @@ else
 fi
 
 EOF
+chmod +x /usr/local/bin/snap
 ```
 
 Create script that used to the rename snapshot
@@ -128,6 +129,7 @@ mv "/mnt/btr_pool/btrbk_snapshots/$snapshot_name" "/mnt/btr_pool/btrbk_snapshots
 echo "Renamed: $snapshot_name -> $new_name"
 
 EOF
+chmod +x /usr/local/bin/rename-snapshot
 ```
 
 ---
