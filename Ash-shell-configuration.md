@@ -2,6 +2,8 @@ By default Alpine Linux uses [Busybox](https://wiki.alpinelinux.org/wiki/Busybox
 
 For non-login shells, Busybox Ash and other POSIX shells do NOT automatically read a startup file like ~/.ashrc. To ensure that both login and non-login shells work consistently, use ENV environment variable in `~/.profile` to refer `~/.ashrc` file. [Read more about Login vs Non-login shell](https://github.com/nutthawit/alpine-dotfile/wiki/Login-vs-Non-login-shell)
 
+## Configuration
+
 1. Edit the `~/.profile` as follows:
 
 ```sh
@@ -21,8 +23,6 @@ alias ss=doas
 source ~/.ashrc
 ```
 
----
-
-**See also**
+## See also
 
 [https://wiki.alpinelinux.org/wiki/Shell_management](https://wiki.alpinelinux.org/wiki/Shell_management)

@@ -2,11 +2,14 @@
 
 I will walk you through how to run Alpine as a daily driver with a small footprint.
 
+> [!WARNING]
+> Many of the applications I use here are TUI (Text-based User Interface) applications.
+
 Table of contents:
 
 1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Alpine-Linux-on-btrfs-with-refind.md)
 2. [Btrbk setup](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-setup)
-3. [Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Manage-Ash-shell-configuration)
+3. [Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Ash-shell-configuration)
 4. [Graphic drivers install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
 5. [Sway install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Sway)
 6. [Helix install]()
