@@ -1,4 +1,16 @@
-## Wayland compositor (Sway)
+Sway is a tiling Wayland compositor and a drop-in replacement for the i3 window manager. It works with your existing i3 configuration and supports most of i3's features, plus a few extras. [Read more](https://wiki.alpinelinux.org/wiki/Sway)
+
+## Installation
+
+Install Sway
+
+```sh
+sudo apk add font-dejavu foot grim i3status sway swaybg swayidle swaylock swaylockd wl-clipboard wmenu
+```
+
+## Configuration
+
+### eudev
 
 Before using the compositor we need to setup `udev`, which allows the discovery of usable graphics and input devices on the system, using the `udev` system daemon. [Reference](https://smithay.github.io/smithay/smithay/backend/index.html)
 
@@ -13,13 +25,7 @@ sudo setup-devd udev
 > [!WARNING]
 > If you forget this step, you can also start Sway by using `WLR_LIBINPUT_NO_DEVICES=1 sway -d 2> sway.log`. However, after Sway starts, you will not be able to use your keyboard and mouse.
 
-Sway is a tiling Wayland compositor and a drop-in replacement for the i3 window manager. It works with your existing i3 configuration and supports most of i3's features, plus a few extras. [Read more](https://wiki.alpinelinux.org/wiki/Sway)
-
-Install Sway
-
-```sh
-sudo apk add font-dejavu foot grim i3status sway swaybg swayidle swaylock swaylockd wl-clipboard wmenu
-```
+### seat
 
 **What is a seat?**
 
@@ -47,6 +53,8 @@ sudo rc-update add seatd
 sudo rc-service seatd start
 sudo adduser $YOUR_USER seat
 ```
+
+## Usage
 
 Create a wrapper script to run Sway.
 [Reference](https://wiki.alpinelinux.org/wiki/Sway#Using_a_Wrapper_Script_to_Launch_Sway)
@@ -114,15 +122,6 @@ Reboot a linux machine
 
 When your machine is back online, login with your ***normal user***. Sway should run immediately
 
-### Install a web browser
-
-Install firefox and Thai font
-
-```sh
-doas apk add firefox font-noto font-noto-thai
-doas fc-cache -fv
-```
-
 ### Apply user-level configurations
 
 > [!IMPORTANT]
@@ -178,5 +177,5 @@ doas cp "${DF}/root/.profile" /root/.profile
 # Verify
 echo $EDITOR
 # Output should be
-hx
+vi
 ```
