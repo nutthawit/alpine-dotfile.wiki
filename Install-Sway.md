@@ -178,5 +178,5 @@ doas cp "${DF}/root/.profile" /root/.profile
 # Verify
 echo $EDITOR
 # Output should be
-vi
+hx
 ```
