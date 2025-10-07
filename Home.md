@@ -12,11 +12,11 @@ Table of contents:
 3. [Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Ash-shell-configuration)
 4. [Graphic drivers install](https://github.com/nutthawit/alpine-dotfile/wiki/Graphic-drivers-install)
 5. [Sway install](https://github.com/nutthawit/alpine-dotfile/wiki/Sway-install)
-6. [Helix install]()
-7. [Impala wifi manager install]()
+6. [Helix install](https://github.com/nutthawit/alpine-dotfile/wiki/Helix-install)
+7. [Impala (wifi manager) install](https://github.com/nutthawit/alpine-dotfile/wiki/Impala-install)
 8. [Pipewire install]()
 
-6. [Compile Rust tools: Helix IDE and Impala TUI wifi manager](https://github.com/nutthawit/alpine-dotfile/wiki/Compile-Rust-tools)
+6. [Compile Rust tools: Helix IDE and Impala TUI wifi manager]
 7. [Install sound server](https://github.com/nutthawit/alpine-dotfile/wiki/Install-sound-server)
 
 Appendix:
@@ -27,6 +27,7 @@ Appendix:
 - [Btrbk local regular snapshots (time-machine)](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-local-regular-snapshots-time-machine)
 - [Btrbk incremental snapshots to external usb](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-incremental-snapshots-to-external-usb)
 - [Caplock key to be Escape key](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
+- [Compile Rust toolchain](https://github.com/nutthawit/alpine-dotfile/wiki/Compile-Rust-toolchain)
 - [Font adding](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
 - [Firefox install](https://github.com/nutthawit/alpine-dotfile/wiki/Firefox-install)
 - [Udev rule mount USB drive automatically](https://github.com/nutthawit/alpine-dotfile/wiki/Udev-rule-mount-usb-drive-automatically)
