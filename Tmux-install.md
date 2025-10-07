@@ -7,6 +7,23 @@ cd ~/.dotfile
 stow -v tmux
 ```
 
+## Usage
+
+Create a wrapper: `/usr/local/bin/start-tmux`
+
+```sh
+#!/bin/ash
+if tmux ls >/dev/null 2>&1; then                                                                       tmux attach -t base
+else                                                                                                   tmux new -s base
+fi
+````
+
+Update `~/.config/foot/foot.ini` as follows:
+
+```sh
+shell=start-tmux
+```
+
 ## Troubleshoot
 
 ### Can't copy text from editor that open inside tmux
