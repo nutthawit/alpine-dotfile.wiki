@@ -1,3 +1,9 @@
+## Prerequisite
+
+[Btrbk setup](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-setup)
+
+## Configuration
+
 Create btrfs configurations for `/` (root_fs) and `/home`
 
 ```sh

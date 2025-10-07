@@ -5,17 +5,25 @@ I will walk you through how to run Alpine as a daily driver with a small footpri
 Table of contents:
 
 1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Alpine-Linux-on-btrfs-with-refind.md)
-2. [Btrfs snapshot with `btrbk`](https://github.com/nutthawit/alpine-dotfile/wiki/Btrfs-snapshot-with-btrbk)
-3. [Manage Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Manage-Ash-shell-configuration)
-4. [Install Graphic drivers](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
-5. [Install Sway](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Sway)
+2. [Btrbk setup](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-setup)
+3. [Ash shell configuration](https://github.com/nutthawit/alpine-dotfile/wiki/Manage-Ash-shell-configuration)
+4. [Graphic drivers install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-graphic-drivers)
+5. [Sway install](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Sway)
+6. [Helix install]()
+7. [Impala wifi manager install]()
+8. [Pipewire install]()
+
 6. [Compile Rust tools: Helix IDE and Impala TUI wifi manager](https://github.com/nutthawit/alpine-dotfile/wiki/Compile-Rust-tools)
 7. [Install sound server](https://github.com/nutthawit/alpine-dotfile/wiki/Install-sound-server)
 
 Appendix:
 
-- [Automatically mount USB drive with `udev` rules](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
-- [Configure the Caps Lock key to function as an additional Escape key](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
-- [Install font](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
-- [Automatic snapshot on machine started](https://github.com/nutthawit/alpine-dotfile/wiki/Automatic-snapshot-on-machine-started)
-
+- [Bluetooth setup]()
+- [Btrbk restore]()
+- [Btrbk machine started snapshots automatically](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-machine-started-snapshots-automatically)
+- [Btrbk local regular snapshots (time-machine)](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-local-regular-snapshots-time-machine)
+- [Btrbk incremental snapshots to external usb](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-incremental-snapshots-to-external-usb)
+- [Caplock key to be Escape key](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
+- [Font adding](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
+- [Udev rule mount USB drive automatically](https://github.com/nutthawit/alpine-dotfile/wiki/Udev-rule-mount-usb-drive-automatically)
+- [Tmux setup](https://github.com/nutthawit/alpine-dotfile/wiki/Tmux-install)
