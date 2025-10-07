@@ -17,5 +17,5 @@ Appendix:
 - [Automatically mount USB drive with `udev` rules](https://github.com/nutthawit/alpine-dotfile/wiki/Auto-mount-usb-with-eudev)
 - [Configure the Caps Lock key to function as an additional Escape key](https://github.com/nutthawit/alpine-dotfile/wiki/Make-caplock-function-like-esc-on-console)
 - [Install font](https://github.com/nutthawit/alpine-dotfile/wiki/Install-font)
-- [Prevent accidental actions by saving the startup machine state](https://github.com/nutthawit/alpine-dotfile/wiki/Prevent-accidental-actions-by-saving-the-startup-machine-state)
+- [Automatic snapshot on machine started](https://github.com/nutthawit/alpine-dotfile/wiki/Automatic-snapshot-on-machine-started)
 
