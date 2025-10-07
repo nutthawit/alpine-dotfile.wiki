@@ -2,6 +2,8 @@
 
 The following packages i.e [pipewire](https://pkgs.alpinelinux.org/packages?name=pipewire&branch=edge&repo=&arch=x86_64&maintainer=) and [wireplumber](https://pkgs.alpinelinux.org/packages?name=wireplumber&branch=edge&repo=&arch=x86_64&maintainer=) a session manager are the minimum required packages for getting pipewire to work.
 
+## Installation
+
 ```sh
 doas apk add pipewire wireplumber
 ```
@@ -27,7 +29,9 @@ Install alsa tools
 doas apk add alsa-utils
 ```
 
-Check sound card is visible on your system. If not go to [troubleshtooting section]
+## Configuration
+
+Check sound card is visible on your system. If not go to [troubleshtooting section](#Troubleshooting)
 
 ```sh
 aplay -l
@@ -142,7 +146,6 @@ In my case, I already have a kernel driver, I think maybe i don't have a firmwar
 >
 > Firmware is the software that runs on the device. A driver is the software that tells your operating system how to communicate with the device. [Read more](https://stackoverflow.com/a/16147795)
 
-
 Install firmware and reboot
 
 ```sh
@@ -152,14 +155,3 @@ doas apk add sof-firmware
 doas reboot
 ```
 
-Enable bluethooth
-
-```sh
-ss apk add bluez bluez-openrc pipewire-spa-bluez
-```
-
-Install bluetuith
-
-```sh
-ss apk add bluetuith
-```
