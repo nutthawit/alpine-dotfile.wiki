@@ -142,4 +142,6 @@ If you want to copy shell output or scrollback history:
 4.  Press **`y`** (or whichever key you bound in step 2).
       * **Result:** The text is copied to the system clipboard (thanks to the custom binding in `tmux.conf`).
 
+## See also
 
+- [https://github.com/tmux-plugins/tmux-resurrect/issues/421](https://github.com/tmux-plugins/tmux-resurrect/issues/421)
