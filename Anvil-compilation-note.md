@@ -58,6 +58,13 @@ rustflags = [
 
 2. Re compile again
 
+3. Run `anvil`
+
+```sh
+export LD_LIBRARY_PATH=/home/tie/.rustup/toolchains/stable-x86_64-unknown-linux-musl/lib/rustlib/x86_64-unknown-linux-musl/lib/
+./target/debug/anvil --winit
+```
+
 >[!TIP]
 >Run `rustc -C help` to view detail of each options
 
