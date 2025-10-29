@@ -4,29 +4,59 @@
 apk add tmux tmux-doc
 
 cd ~/.dotfile
+
+# Tmux resurrect pluging for save sessions across machine reboot
+git clone https://github.com/tmux-plugins/tmux-resurrect.git
+
 stow -v tmux
 ```
 
 ## Usage
 
-Create a wrapper: `/usr/local/bin/start-tmux`
+Make sure you have following aliases in `~/.ashrc`
 
 ```sh
-#!/bin/ash
-if tmux ls >/dev/null 2>&1; then                                                                       tmux attach -t base
-else                                                                                                   tmux new -s base
-fi
-````
-
-Update `~/.config/foot/foot.ini` as follows:
-
-```sh
-shell=start-tmux
+alias tns="tmux new -s"
+alias tls="tmux ls"
+alias tat="tmux attach -t"
+alias tatt="tmux attach -t"
+alias tks="tmux kill-server"
 ```
+
+Source your `~/.ashrc` to active aliases
+
+```sh
+source ~/.ashrc
+```
+
+## Configure
+
+### Save Neovim sessions
+
+The problem is when you open Neovim with `nvim .` to view all files in the current directory, the tmux session will record that directory. If you have edited some files in that directory and exit your tmux session, the `resurrect` plugin will remember and restore that directory, but not your currently open files. 
+
+To solve this, we need to create a `Session.vim` file (The `resurrect` plug will looking up) to save the current files you have open in that directory. We will use the Vim plugin named `vim-obsession` to help you in that case.
+
+1. Install plugin
+
+```sh
+PLUGIN_NAME=vim-obsession
+mkdir -p ~/.config/pack/$PLUGIN_NAME/start
+git clone https://github.com/tpope/vim-obsession.git $PLUGIN_NAME
+```
+
+2. Re-open nvim
+
+3. Create file `Session.vim` with `:mksession` 
+
+After you make changes to a file, you need to run the Vim command `:cd %:h` followed by `:mksession`.
+
+>[!WARRING]
+> The `Session.vim` file can be overwritten. If you have multiple tmux panes open with multiple files in the same directory and run `:mksession!`, the session file (`Session.vim`) will overwrite each other. Consequently, when you restore the tmux session, the last file saved will be displayed in all panes.
 
 ## Troubleshoot
 
-### Can't copy text from editor that open inside tmux
+### Can't copy text from helix editor that open inside tmux
 
 Dealing with copy/paste from an editor like **Helix** running inside **tmux** requires combining the copy mechanism of the editor, the copy mechanism of the terminal multiplexer, and the system clipboard utility.
 
