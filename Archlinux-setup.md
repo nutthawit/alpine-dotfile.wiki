@@ -3,7 +3,7 @@
 ### Install neovim
 
 ```sh
-sudo yay -S neovim-git lua luarocks wl-clipboard
+sudo yay -S neovim-git lua luarocks wl-clipboard lazygit
 ```
 
 ### Install tmux
@@ -251,6 +251,43 @@ chmod +x /usr/local/bin/rename-snapshot
 ```
 
 Then, restart a machine and snapshot will automatically create when the machine startup.
+
+### Compile ripgrep and fd-find for used in neovim
+
+```sh
+cargo install -q --locked ripgrep
+cargo install -q --locked fd-find
+```
+
+### Custom prompt with starship
+
+```sh
+cargo install -q --locked starship
+```
+
+If you don't have these lines in `~/.bashrc`, add them.
+
+```sh
+# If startship is installed do:
+if command -v starship > /dev/null; then
+    eval "$(starship init bash)"
+fi
+```
+
+### History search with fzf
+
+```sh
+sudo pacman -S fzf
+```
+
+If you don't have these lines in `~/.bashrc`, add them.
+
+```sh
+# If fzf is installed do:
+if command -v fzf > /dev/null; then
+    eval "$(fzf --bash)"
+fi
+```
 
 ## See also
 
