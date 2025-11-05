@@ -1,6 +1,10 @@
+## Installation
+
 ```sh
-doas apk add  lxc lxc-templates lxc-download
+doas apk add  lxc lxc-templates lxc-download 
 ```
+
+## Configuration
 
 Add line to `/etc/fstab`
 
@@ -35,16 +39,24 @@ echo "dhcp-host=wayland-rs-builder,10.0.3.4" | doas tee -a /etc/lxc/dnsmasq.conf
 service dnsmasq.lxcbr0 restart
 ```
 
+## Usage
+
+### Create container
+
 Create a privileged container
 
 ```sh
-doas lxc-create --name wayland-rs-builder --template download -- --dist debian --release trixie --arch amd64
+name=gcc-builder
+dist=alpine
+release=edge
+doas lxc-create --name $name --template download -- --dist $dist --release $release --arch amd64
 ```
 
 Attach to container
 
 ```sh
-doas lxc-attach -n wayland-rs-builder
+doas lxc-start -n $name
+doas lxc-attach -n $name
 ```
 
 Then inside the container set root password with
@@ -64,7 +76,7 @@ reboot
 After container is back online, show ip should get 10.0.3.4
 
 ```sh
-doas lxc-attach -n wayland-rs-builder
+doas lxc-attach -n $name
 
 ip a
 ```
@@ -72,22 +84,44 @@ ip a
 Mount host path
 
 ```sh
-doas mkdir /var/lib/lxc/wayland-rs-builder/rootfs/smithay
+host_path="/var/lib/lxc/${name}/rootfs/smithay"
+doas mkdir $host_path
 
-echo "lxc.mount.entry = /home/tie/smithay smithay none bind 0 0" | doas tee -a /var/lib/lxc/wayland-rs-builder/config
+echo "lxc.mount.entry = /home/tie/smithay smithay none bind 0 0" | doas tee -a "/var/lib/lxc/${name}/config"
 
-doas lxc-stop --name wayland-rs-builder
-doas lxc-start --name wayland-rs-builder
-doas lxc-attach --name wayland-rs-builder
+doas lxc-stop --name $name
+doas lxc-start --name $name 
+doas lxc-attach --name $name
 ```
 
 Create user
 
 ```sh
 # run as root user
+username=tie
+apk add shadow libuser
+mkdir /etc/default
+touch /etc/default/useradd
+adduser $username
+addgroup $username wheel
+usermod -d /my/new/home $username
+for u in $(ls /home); do for g in disk lp input audio cdrom dialout video netdev games users; do addgroup $u $g; done;done
+touch /etc/doas.d/20-wheel.conf
+echo "permit nopass :wheel" | tee -a "/etc/doas.d/20-wheel.conf"
+```
 
-useradd -m -U -s /bin/bash -G sudo tie
-passwd tie
+### Snapshot
+
+```sh
+doas apk add rsync
+```
+
+```sh
+doas -s
+
+name=gcc-builder
+lxc-stop -n $name
+lxc-snapshot -n $name
 ```
 
 ## See also
