@@ -5,7 +5,7 @@ I will walk you through how to run Alpine as a daily driver with a small footpri
 > [!WARNING]
 > Many of the applications I use here are TUI (Text-based User Interface) applications.
 
-Table of contents:
+Alpine - Table of contents:
 
 1. [Install Alpine Linux Btrfs + Refind](https://github.com/nutthawit/alpine-dotfile/wiki/Install-Alpine-Linux-on-btrfs-with-refind.md)
 2. [Btrbk setup](https://github.com/nutthawit/alpine-dotfile/wiki/Btrbk-setup)
@@ -16,6 +16,10 @@ Table of contents:
 7. [Helix install](https://github.com/nutthawit/alpine-dotfile/wiki/Helix-install)
 8. [Impala (wifi manager) install](https://github.com/nutthawit/alpine-dotfile/wiki/Impala-install)
 9. [Pipewire install](https://github.com/nutthawit/alpine-dotfile/wiki/Pipewire-install)
+
+Archlinux - Table of contents:
+
+1. [Archlinux setup](https://github.com/nutthawit/alpine-dotfile/wiki/Archlinux-setup)
 
 Appendix:
 
