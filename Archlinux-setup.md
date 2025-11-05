@@ -125,8 +125,7 @@ local servers = {
 
 ### Create machine startup snapshot with btrbk
 
-> [!NOTE]
-> Run as root `sudo -s`
+*Run the following commands as root `sudo -s`*
 
 1. Create systemd service
 
