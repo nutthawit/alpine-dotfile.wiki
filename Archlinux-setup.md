@@ -289,6 +289,42 @@ if command -v fzf > /dev/null; then
 fi
 ```
 
+### Manage password with KeePassXC
+
+```sh
+sudo pacman -S keepassxc
+```
+
+Install Dropbox Headless
+
+```sh
+cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
+```
+
+Make su
+
+```sh
+sudo -s
+```
+
+Create systemd service
+
+```sh
+cat << 'EOF' >> /etc/systemd/system/dropbox-headless.service
+[Unit]
+Description=Dropbox Headless
+
+[Service]
+ExecStart=/home/tie/.dropbox-dist/dropboxd
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+EOF
+chmod +x /etc/systemd/system/dropbox-headless.service
+systemctl enable --now dropbox-headless.service
+```
+
 ## See also
 
 > [https://github.com/christoomey/vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator
