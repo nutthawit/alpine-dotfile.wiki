@@ -289,6 +289,21 @@ if command -v fzf > /dev/null; then
 fi
 ```
 
+### Smarter cd command
+
+```sh
+cargo install zoxide --locked -q
+```
+
+If you don't have these lines in `~/.bashrc`, add them.
+
+```sh
+# If zoxide is installed do:
+if command -v zoxide > /dev/null; then
+    eval "$(zoxide init bash)"
+fi
+```
+
 ### Manage password with KeePassXC
 
 ```sh
