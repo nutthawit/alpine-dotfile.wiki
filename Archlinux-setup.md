@@ -25,6 +25,9 @@ echo $PATH
 # install llvm
 sudo pacman -S clang lld
 stow -v cargo
+
+# install lldb for rust-lldb
+sudo pacman -S lldb
 ```
 
 ### Install btrbk
