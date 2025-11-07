@@ -21,6 +21,15 @@ Archlinux - Table of contents:
 
 1. [Archlinux setup](https://github.com/nutthawit/alpine-dotfile/wiki/Archlinux-setup)
 
+LXC - Table of contents:
+
+1. [Create unprivileged container](https://github.com/nutthawit/alpine-dotfile/wiki/Lxc-unprivileged-container-setup)
+
+Cosmic - Table of contents:
+
+1. [Build cosmic-comp](https://github.com/nutthawit/alpine-dotfile/wiki/Cosmic-comp-build)
+2. [Build cosmic-panel](https://github.com/nutthawit/alpine-dotfile/wiki/Cosmic-comp-build)
+
 Appendix:
 
 - [Bluetooth setup](https://github.com/nutthawit/alpine-dotfile/wiki/Bluetooth-setup)
