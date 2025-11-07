@@ -10,6 +10,7 @@ sudo yay -S neovim-git lua luarocks wl-clipboard lazygit
 
 ```sh
 sudo pacman -S tmux
+git clone https://github.com/tmux-plugins/tmux-resurrect
 stow -v tmux
 ```
 
