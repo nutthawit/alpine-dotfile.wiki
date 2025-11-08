@@ -340,7 +340,6 @@ Restart=on-failure
 [Install]
 WantedBy=default.target
 EOF
-chmod +x /etc/systemd/system/dropbox-headless.service
 systemctl enable --now dropbox-headless.service
 ```
 

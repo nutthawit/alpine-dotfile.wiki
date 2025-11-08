@@ -44,3 +44,29 @@ extra/mesa
 cd ~/wayland-rs/cosmic-epoch/cosmic-comp
 make all
 ```
+
+## Required by cosmic-applets
+
+libpipewire-0.3.pc
+libpipewire
+
+libpulse.so.0
+libpulse
+
+## Required by cosmic-greeter
+
+git
+
+## Required by cosmic-player
+
+gstreamer-1.0.pc
+extra/gstreamer
+
+gstreamer-audio-1.0.pc
+extra/gst-plugins-base-libs
+
+## Required by cosmic-store
+
+flatpack.pc
+extra/flatpak
+
