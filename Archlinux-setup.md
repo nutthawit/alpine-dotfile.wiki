@@ -175,71 +175,29 @@ mkdir /mnt/btr_pool/btrbk_snapshots
 
 Then, restart a machine and snapshot will automatically create when the machine startup.
 
-### Install neovim
+### Enable tmux navigate inside vim sessions
+
+0. Install nvim-lua/kickstart
 
 ```sh
 yay -S neovim-git lua luarocks wl-clipboard lazygit
+
+# Clone my kickstart fork
+git clone git@github.com:nutthawit/kickstart.nvim.git ~/.config/nvim
+sed -i '/lazy-lock.json/d' ~/.config/nvim/.gitignore
 ```
 
-### Install tmux
+1. Install tmux
 
 ```sh
-yay -S tmux
-git clone https://github.com/tmux-plugins/tmux-resurrect
+yay -S tmux stow
+git clone https://github.com/tmux-plugins/tmux-resurrect ~/tmux-resurrect
+git clone git@github.com:nutthawit/alpine-dotfile.git ~/.dotfile
+cd ~/.dotfile
 stow -v tmux
 ```
 
-### Install rustc
-
-```sh
-# install rustc via rustup
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --profile default --no-modify-path -y
-stow -v sh-arch
-source ~/.bashrc
-echo $PATH
-
-# install llvm
-sudo pacman -S clang lld
-stow -v cargo
-
-# install lldb for rust-lldb
-sudo pacman -S lldb
-```
-
-### Install btrbk
-
-```sh
-sudo yay -S btrbk
-```
-
-## Configuration
-
-### Enable tmux navigate inside vim sessions
-
-1. If you are using lazy.nvim. Add the following plugin to your configuration (`~/.config/nvim/init.lua`).
-
-```lua
-{
-  "christoomey/vim-tmux-navigator",
-  cmd = {
-    "TmuxNavigateLeft",
-    "TmuxNavigateDown",
-    "TmuxNavigateUp",
-    "TmuxNavigateRight",
-    "TmuxNavigatePrevious",
-    "TmuxNavigatorProcessList",
-  },
-  keys = {
-    { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
-    { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
-    { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
-    { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
-    { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
-  },
-}
-```
-
-2. Add the following to your `~/.tmux.conf` file:
+3. Add the following to your `~/.tmux.conf` file:
 
 ```sh
 # Smart pane switching with awareness of Vim splits.
@@ -265,6 +223,25 @@ bind-key -T copy-mode-vi 'C-\' select-pane -l
 ```
 
 Then, restart Neovim and lazy.nvim will automatically install the plugin and configure the keybindings.
+
+### Install rustc
+
+```sh
+# install rustc via rustup
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --profile default --no-modify-path -y
+stow -v sh-arch
+source ~/.bashrc
+echo $PATH
+
+# install llvm
+sudo pacman -S clang lld
+stow -v cargo
+
+# install lldb for rust-lldb
+sudo pacman -S lldb
+```
+
+
 
 ### Enable rust-analyzer
 
