@@ -227,125 +227,36 @@ Then, restart Neovim and lazy.nvim will automatically install the plugin and con
 ### Setup home bash shell
 
 ```sh
+yay -S extra/rustup
+rustup default stable
+
+# Change default cargo from gcc to llvm
+yay -S extra/clang extra/lld
+mkdir ~/.cargo
+stow -v cargo
+
+# Install ripgrep and fd those required by kickstart/nvim
+yay -S extra/ripgrep extra/fd
+
+# Install smart-cd and promp custom
+yay -S zoxide-git extra/starship
+
+# Install debugger backend of rust-lldb
+yay -S extra/lldb
+
 mv ~/.bashrc ~/.bashrc.old
 mv ~/.bash_profile ~/.bash_profile.old
 stow -v arch-sh
+stow -v git
 ```
 
-### Install rust tools
+***See also***
 
-```sh
-yay -S zoxide-git extra/ripgrep extra/fd
-```
+[Rust Other Installation Methods](https://rust-lang.github.io/rustup/installation/other.html#general-tips)
 
-### Development rust
+[Cargo Configuration Precedence](https://doc.rust-lang.org/cargo/reference/config.html#hierarchical-structure)
 
-```sh
-# install rustc via rustup
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --profile default --no-modify-path -y
-stow -v sh-arch
-source ~/.bashrc
-echo $PATH
-
-# install llvm
-sudo pacman -S clang lld
-stow -v cargo
-
-# install lldb for rust-lldb
-sudo pacman -S lldb
-```
-
-
-
-### Enable rust-analyzer
-
-To enable rust-analyzer, search for `rust_analyzer = {}` in the file `~/.config/nvim/init.lua`, uncomment it, and update it with the following content:
-
-```lua
-local servers = {
-  -- clangd = {},
-  -- gopls = {},
-  -- pyright = {},
-  rust_analyzer = {
-    settings = {
-      ['rust-analyzer'] = {
-        diagnostics = {
-          enable = false,
-        },
-        imports = {
-          granularity = {
-            group = 'module',
-          },
-          prefix = 'self',
-        },
-        cargo = {
-          buildScripts = {
-            enable = true,
-          },
-        },
-        procMacro = {
-          enable = true,
-        },
-      },
-    },
-  },
---
--- ...
-```
-
-
-
-### Compile ripgrep and fd-find for used in neovim
-
-```sh
-cargo install -q --locked ripgrep
-cargo install -q --locked fd-find
-```
-
-### Custom prompt with starship
-
-```sh
-cargo install -q --locked starship
-```
-
-If you don't have these lines in `~/.bashrc`, add them.
-
-```sh
-# If startship is installed do:
-if command -v starship > /dev/null; then
-    eval "$(starship init bash)"
-fi
-```
-
-### History search with fzf
-
-```sh
-sudo pacman -S fzf
-```
-
-If you don't have these lines in `~/.bashrc`, add them.
-
-```sh
-# If fzf is installed do:
-if command -v fzf > /dev/null; then
-    eval "$(fzf --bash)"
-fi
-```
-
-### Smarter cd command
-
-```sh
-cargo install zoxide --locked -q
-```
-
-If you don't have these lines in `~/.bashrc`, add them.
-
-```sh
-# If zoxide is installed do:
-if command -v zoxide > /dev/null; then
-    eval "$(zoxide init bash)"
-fi
-```
+[CPU Specific Instructions](https://nnethercote.github.io/perf-book/build-configuration.html#cpu-specific-instructions)
 
 ### Manage password with KeePassXC
 
