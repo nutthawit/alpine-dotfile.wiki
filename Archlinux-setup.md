@@ -232,7 +232,13 @@ mv ~/.bash_profile ~/.bash_profile.old
 stow -v arch-sh
 ```
 
-### Install rustc
+### Install rust tools
+
+```sh
+yay -S zoxide-git extra/ripgrep extra/fd
+```
+
+### Development rust
 
 ```sh
 # install rustc via rustup
