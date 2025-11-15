@@ -224,6 +224,14 @@ bind-key -T copy-mode-vi 'C-\' select-pane -l
 
 Then, restart Neovim and lazy.nvim will automatically install the plugin and configure the keybindings.
 
+### Setup home bash shell
+
+```sh
+mv ~/.bashrc ~/.bashrc.old
+mv ~/.bash_profile ~/.bash_profile.old
+stow -v arch-sh
+```
+
 ### Install rustc
 
 ```sh
