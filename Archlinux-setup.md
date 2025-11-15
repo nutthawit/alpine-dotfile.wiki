@@ -178,13 +178,13 @@ Then, restart a machine and snapshot will automatically create when the machine 
 ### Install neovim
 
 ```sh
-sudo yay -S neovim-git lua luarocks wl-clipboard lazygit
+yay -S neovim-git lua luarocks wl-clipboard lazygit
 ```
 
 ### Install tmux
 
 ```sh
-sudo pacman -S tmux
+yay -S tmux
 git clone https://github.com/tmux-plugins/tmux-resurrect
 stow -v tmux
 ```
