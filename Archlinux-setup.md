@@ -199,8 +199,6 @@ sed -i '/lazy-lock.json/d' ~/.config/nvim/.gitignore
 ```sh
 yay -S tmux stow
 git clone https://github.com/tmux-plugins/tmux-resurrect ~/tmux-resurrect
-git clone git@github.com:nutthawit/alpine-dotfile.git ~/.dotfile
-cd ~/.dotfile
 stow -v tmux
 ```
 
