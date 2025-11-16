@@ -1,3 +1,10 @@
+### Install cosmic
+
+```sh
+sudo pacman -S cosmic firefox power-profile-daemon vi git
+sudo systemctl enable NetworkManager
+```
+
 ### Create machine startup snapshot with btrbk
 
 *Run the following commands as root `sudo -s`*
