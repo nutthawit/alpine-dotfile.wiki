@@ -1,9 +1,13 @@
 ### Install cosmic
 
 ```sh
-sudo pacman -S cosmic firefox power-profile-daemon vi git tree less
+sudo pacman -S cosmic firefox power-profile-daemon vi git git-lfs tree less tinyxxd weston bc packagekit btop
 sudo systemctl enable NetworkManager
 ```
+
+- tinyxxd for compare binary file
+- weston for run smithay/examples
+- packagekit need for cosmic-comp to install native package
 
 ### Create machine startup snapshot with btrbk
 
