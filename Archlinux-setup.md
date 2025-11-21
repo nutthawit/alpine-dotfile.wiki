@@ -146,8 +146,6 @@ chmod +x /usr/local/bin/rename-snapshot
 
 ```sh
 cat << EOF > /etc/btrbk/btrbk-@.conf
-compat busybox
-
 timestamp_format long
 
 snapshot_dir /mnt/btr_pool/btrbk_snapshots
@@ -156,12 +154,10 @@ subvolume /mnt/btr_pool/@
 EOF
 
 cat << EOF > /etc/btrbk/btrbk-@home.conf
-compat busybox
-
 timestamp_format long
 
 snapshot_dir /mnt/btr_pool/btrbk_snapshots
-subvolume /mnt/btr_pool/home
+subvolume /mnt/btr_pool/@home
 
 EOF
 ```
