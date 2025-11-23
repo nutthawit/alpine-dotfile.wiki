@@ -1,7 +1,7 @@
 ### Install cosmic
 
 ```sh
-sudo pacman -S cosmic firefox power-profile-daemon vi git git-lfs tree less tinyxxd weston bc packagekit btop
+sudo pacman -S cosmic firefox power-profiles-daemon vi git git-lfs tree less tinyxxd weston bc packagekit btop bluez bluez-utils
 sudo systemctl enable NetworkManager
 ```
 
