@@ -1,13 +1,14 @@
 ### Install cosmic
 
 ```sh
-sudo pacman -S cosmic firefox power-profiles-daemon vi git git-lfs tree less tinyxxd weston bc packagekit btop bluez bluez-utils
+sudo pacman -S cosmic firefox power-profiles-daemon vi git git-lfs tree less tinyxxd weston bc packagekit btop bluez bluez-utils sof-firmware alsa-ucm-conf
 sudo systemctl enable NetworkManager
 ```
 
 - tinyxxd for compare binary file
 - weston for run smithay/examples
 - packagekit need for cosmic-comp to install native package
+- `sof-firmware` and `alsa-ucm-conf` are sound card drivers
 
 ### Create machine startup snapshot with btrbk
 
